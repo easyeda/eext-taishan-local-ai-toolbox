@@ -1,0 +1,95 @@
+#jobProgress{min-width:0;font-size:12px;line-height:1.4;--meter:#2563eb;font-variant-numeric:tabular-nums}
+.studioBar #jobProgress{flex:1 1 310px;max-width:590px;margin:0 auto;padding:0 clamp(4px,1.6vw,20px)}
+#console>#jobProgress{position:sticky;top:4px;z-index:3;margin:0 0 14px;background:white;border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:0 3px 10px #16325708}
+.jobInfo,.jobClock,.jobMeter{display:flex;gap:10px;align-items:center;min-width:0}
+.jobInfo{margin-bottom:4px}
+.jobSource{flex:none;color:#1e52ae;background:var(--pale);padding:2px 7px;border-radius:5px;font-weight:600}
+.jobSource.external{color:#03665e;background:#e0f6ef}
+#jobCancel,.taskCancel{flex:none;color:#a32b20;border:1px solid #f2c9c2;background:#fff6f5;padding:3px 10px;font-size:12px}
+#jobCancel:hover:not(:disabled),.taskCancel:hover:not(:disabled){background:#fae5e1;border-color:#e5aaa1}
+#jobError{color:#a32b20;margin-top:5px;overflow-wrap:anywhere}
+.jobModel,.jobStage{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jobModel{font-size:13px;color:var(--ink)}
+.jobDevice,.jobClock{color:var(--dim);flex:none;white-space:nowrap}
+.jobClock{gap:5px;margin-left:auto;font:13px var(--mono)}
+.jobStage{color:var(--ink);max-width:48%}
+.jobPercent{flex:none;color:var(--meter);font-weight:600}
+.jobMeter progress{appearance:none;flex:1;min-width:46px;display:block;width:100%;height:7px;border:none;border-radius:8px;overflow:hidden;background:#deebff}
+.jobMeter progress::-webkit-progress-bar{background:#deebff}
+.jobMeter progress::-webkit-progress-value{background:linear-gradient(90deg,#428cff,var(--meter));border-radius:8px;transition:width .32s ease}
+.jobMeter progress::-moz-progress-bar{background:var(--meter);border-radius:8px}
+.jobMeter progress:indeterminate{background:linear-gradient(90deg,#deebff,#75acff 42%,#3282fa 50%,#75acff 58%,#deebff) 0 0/220% 100%;animation:jobPulse 1.8s ease-in-out infinite alternate}
+.jobMeter progress:indeterminate::-webkit-progress-bar{background:transparent}
+.taskBadge{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:12px;background:var(--blue);color:white;font:600 11px/1 var(--mono)}
+#studioTasks .taskBadge{margin-left:5px}
+.studioBar{flex-wrap:wrap}
+.taskActions,.taskHeading,.taskHead,.taskIdentity>div:first-child,.taskPhase{display:flex;align-items:center;gap:10px}
+.taskActions{flex-wrap:wrap;justify-content:flex-end}
+#tasks .title{gap:8px;flex-wrap:wrap}
+.taskGroup{background:white;border:1px solid var(--line);border-radius:12px;margin:0 0 16px;padding:0 20px;overflow:hidden}
+.taskHeading{min-height:55px;justify-content:space-between;color:var(--dim);font-size:13px}
+.taskHeading h3{color:var(--ink)}
+#taskClear{width:auto;margin:0;padding-right:0}
+#tasksEmpty{text-align:center;padding:38px 8px 48px;border-top:1px solid var(--line)}
+#tasksEmpty strong{font-size:16px}
+#tasksEmpty p{margin:6px auto 16px}
+.taskRow{padding:18px 0;border-top:1px solid var(--line)}
+.taskHead{gap:14px}
+.taskIdentity{flex:1;min-width:0;overflow-wrap:anywhere}
+.taskIdentity>div:first-child{flex-wrap:wrap;gap:7px}
+.taskTitle{font-size:15px}
+.taskRow .jobSource{font-size:12px}
+.taskDetail{color:var(--dim);font-size:13px;margin-top:3px}
+.taskTime{font:14px var(--mono);color:var(--dim)}
+.taskCancel{padding:6px 12px;font-size:13px}
+.taskCancel:disabled{color:var(--dim);background:#f7f9fc;border-color:var(--line);opacity:.82}
+.taskPhase{justify-content:space-between;margin:14px 0 7px;font-size:13px;overflow-wrap:anywhere}
+.taskPhase strong{font:600 13px var(--mono);color:var(--blue)}
+.taskRow progress{display:block;appearance:none;width:100%;height:7px;overflow:hidden;border:none;border-radius:5px;background:var(--pale);accent-color:var(--blue)}
+.taskRow progress::-webkit-progress-bar{background:var(--pale)}
+.taskRow progress::-webkit-progress-value{background:var(--blue);border-radius:5px}
+.taskRow progress:indeterminate::-webkit-progress-bar{background:linear-gradient(90deg,var(--pale),#75acff 42%,var(--blue) 50%,#75acff 58%,var(--pale)) 0 0/220% 100%;animation:jobPulse 1.8s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.taskRow progress:indeterminate::-webkit-progress-bar{animation:none;background-position:center}}
+.taskError{color:#a32b20;margin-top:7px;font-size:13px;overflow-wrap:anywhere}
+.recentTask{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,3fr) 78px 60px;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:center;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.recentTask span:first-child{color:var(--ink);font-weight:600}
+.recentTask span:nth-child(3){font:13px var(--mono);text-align:right}
+.recentTask span:last-child{text-align:right}
+.taskSuccess{color:#06735d}.taskFailure{color:#a32b20}
+@media(max-width:660px){
+  .taskGroup{padding:0 13px}.taskHead{gap:8px;flex-wrap:wrap}.taskIdentity{flex:1 0 100%}
+  .taskTime{margin-right:auto}.taskCancel{padding:5px 10px}
+  .recentTask{grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px}
+  .recentTask span:nth-child(2){grid-area:2 / 1 / 3 / 4}
+  nav button{gap:4px;padding:0 6px}
+}
+@media(max-width:540px){
+  header{gap:3px;padding:0 5px}nav button{padding:0 5px;gap:3px}
+  .taskActions{gap:4px}.taskActions button{padding:6px 8px}
+}
+@media(max-width:400px){
+  nav button{font-size:12px;padding:0 3px}
+  .connectionActions{gap:3px}.connectionActions button{padding:5px 6px}
+  nav .taskBadge{position:absolute;top:1px;right:0;height:14px;min-width:14px;font-size:10px}
+  nav [data-tab=tasks]{position:relative}
+}
+@keyframes jobPulse{from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.jobMeter progress:indeterminate{animation:none;background-position:center}.jobMeter progress::-webkit-progress-value{transition:none}}
+@media(max-width:1120px){
+  .studioBar:has(#jobProgress:not([hidden])){flex-wrap:wrap}
+  .studioBar #jobProgress{order:6;flex-basis:100%;max-width:none;padding:4px 0 1px}
+}
+@media(max-width:520px){
+  .studioBar{padding:7px 10px;gap:6px}
+  .studioBar #boardProfile{padding-inline:4px;max-width:108px}
+  .studioBar button{padding:6px 8px}
+  .studioBar b{margin-left:4px}
+  .jobInfo,.jobMeter{gap:6px}
+  .jobInfo{flex-wrap:wrap}
+  .jobModel{flex:1;min-width:48px}
+  .jobDevice{order:5;flex-basis:100%;overflow:hidden;text-overflow:ellipsis}
+  #console>#jobProgress{padding:9px 11px}
+  #jobCancel{padding-inline:6px}
+  .jobStage{max-width:41%}
+  .jobDevice{font-size:11px}
+}

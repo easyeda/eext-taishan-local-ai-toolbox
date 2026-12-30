@@ -1,0 +1,40 @@
+# Include the extension guide and the local images it references.
+/*
+!/extension.json
+!/README.md
+!/CHANGELOG.md
+!/docs
+/docs/*
+!/docs/usage.md
+!/docs/development.md
+!/docs/screenshots
+/docs/screenshots/*
+!/docs/screenshots/*.png
+
+# SDK entry and generated iframe assets, including both connectors.
+!/dist
+/dist/*
+!/dist/index.js
+!/iframe
+/iframe/*
+!/iframe/index.html
+!/iframe/modules
+
+# Never ship project sources, packaging inputs or a second copy of the release.
+/src/
+/iframe/src/
+/bridge/
+/tools/
+/tests/
+/config/
+/build/
+/release/
+**/*.py
+**/*.pyc
+**/*.pyo
+**/*.spec
+**/*.exe
+!/iframe/modules/TaiShanBridge.exe
+**/*.ts
+**/*.map
+**/*-source.zip

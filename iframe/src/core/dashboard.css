@@ -1,0 +1,92 @@
+/* Dashboard. Cards, transfer rates and core meters fit the 1040 x 700 editor. */
+#overview{--gap:14px;font-variant-numeric:tabular-nums}
+#overview .title{margin-bottom:12px}
+#overview h2{font-size:21px}
+#overview h3{font-size:15px;font-weight:650}
+#link,#netState{display:inline-flex;align-items:center;gap:8px;border-radius:20px;font-size:12px;font-weight:550;color:#925223;background:#fff4e6;padding:5px 12px}
+#link::before,#netState::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#link.live,#netState.online{color:#1d5aca;background:#e4efff}
+#link.live::before{background:var(--blue);box-shadow:0 0 0 3px #2563eb1c}
+#link.demo{color:#506687;background:#e4ebf6}
+#overview article{border:1px solid var(--line);box-shadow:0 2px 4px #15388204;border-radius:13px}
+#cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#cards .metric{padding:13px 15px 0;overflow:hidden;--chart:#2563eb}
+#cards #metric-ram{--chart:#1983dc}
+#cards #metric-disk{--chart:#3979ca}
+#cards #metric-gpu{--chart:#315dd2}
+#cards #metric-npu{--chart:#4174ed}
+.metric b,.netTitle h3,.traffic b{display:flex;align-items:center;gap:7px}
+.metric b,.traffic b{color:#476286;font-size:13px;font-weight:550}
+.metric b svg,.netTitle svg,.traffic b svg{width:18px;height:18px;color:var(--chart,var(--blue))}
+.metric strong{display:block;font:650 29px/1.4 "Segoe UI",sans-serif;letter-spacing:-.8px}
+.metric small{font-size:17px;font-weight:500;margin-left:3px}
+.metric p{margin:0;min-height:20px;font-size:12px;line-height:20px;overflow-wrap:anywhere}
+.spark{color:var(--chart,var(--blue));overflow:hidden}
+.spark svg{display:block;width:100%;height:100%}
+.metric .spark{margin:3px -15px 0;height:33px}
+#network{display:grid;grid-template-columns:1.05fr 1fr 1fr;margin:var(--gap) 0;padding:14px 0;align-items:center}
+#network>div{min-width:0;padding:0 20px}
+.netTitle,.netPort{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+#netState{font-size:11px;padding:2px 8px;gap:5px;color:#607695;background:#f0f4f9}
+#netState.online{color:#205abe;background:#eaf2ff}
+#netState::before{width:5px;height:5px}
+.netPort{margin:5px 0 1px;font-size:13px;overflow-wrap:anywhere}
+#netSpeed,#netAddress,.traffic small{font-size:12px;color:var(--dim)}
+#netSpeed:not(:empty){border-left:1px solid #cfdbed;padding-left:9px}
+.traffic{border-left:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between;--chart:#2563eb}
+#tx{--chart:#1983dc}
+.traffic>div:first-child{min-width:113px}
+.traffic b{gap:4px}
+.traffic b svg{width:16px;height:16px;stroke-width:2.2}
+.traffic strong{display:block;font:620 20px/1.45 "Segoe UI",sans-serif;white-space:nowrap}
+.traffic .spark{height:40px;width:44%;max-width:158px}
+#overview .split{gap:var(--gap);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+#overview .split article{padding:16px 19px}
+#processors{display:flex;flex-direction:column}
+#cores{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 18px;gap:13px 20px;flex:1}
+#processors h3:nth-of-type(2){padding-top:14px;border-top:1px solid #e7eef8}
+#npu{display:grid;gap:11px;margin-top:12px;flex:.75}
+.bars{gap:9px;font:12px var(--mono);white-space:nowrap;color:#355073}
+.track{flex:1;min-width:16px;height:7px;border-radius:8px;background:#eaf1fb;overflow:hidden}
+.track div{height:100%;background:#4285ee;border-radius:8px}
+.bars span{width:32px;text-align:right}
+#npu .track div{background:#2759cd}
+#info{margin-top:7px}
+#info .row{gap:14px;padding:5px 0;border-bottom:1px solid #eaf0f8;font-size:13px;color:var(--dim)}
+#info .row:last-child{border:0;padding-bottom:0}
+#info b{color:var(--ink);font-weight:500;max-width:72%;text-align:right;overflow-wrap:anywhere}
+@media(max-width:940px){
+ #cards{gap:9px}
+ #cards .metric{padding-inline:10px}
+ .metric .spark{margin-inline:-10px}
+ .metric p{font-size:11px}
+ #network>div{padding-inline:14px}
+ #overview .split{grid-template-columns:1fr 1fr}
+ #cores{gap:13px}
+}
+@media(max-width:810px){
+ #cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #cards .metric{grid-column:span 2}
+ #cards .metric:nth-last-child(-n+2){grid-column:span 3}
+ #overview .split{grid-template-columns:minmax(0,1fr)}
+ #overview .split article{padding:15px}
+ .traffic .spark{max-width:100px}
+}
+@media(max-width:630px){
+ #network{grid-template-columns:1fr 1fr;row-gap:10px}
+ .netIdentity{grid-column:span 2;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+ .netPort{margin:0}
+ #rx{border:0}
+ .traffic strong{font-size:17px}
+ .traffic .spark{display:none}
+ #overview{--gap:10px}
+}
+@media(max-width:510px){
+ #cards{grid-template-columns:1fr 1fr}
+ #cards .metric,#cards .metric:nth-last-child(-n+2){grid-column:span 1}
+ #cards .metric:last-child{grid-column:span 2}
+ #cores{grid-template-columns:1fr}
+ .metric strong{font-size:25px}
+ #network>div{padding-inline:10px}
+ #info b{max-width:64%}
+}

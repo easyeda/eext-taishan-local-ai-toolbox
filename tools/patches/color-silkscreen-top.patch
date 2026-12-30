@@ -1,0 +1,123 @@
+diff --git a/iframe/app.mjs b/iframe/app.mjs
+index e8f557c..5000e0f 100644
+--- a/iframe/app.mjs
++++ b/iframe/app.mjs
+@@ -190,33 +190,39 @@ export async function readEasyEdaScene() {
+   if (!globalThis.eda) throw new Error('仅能在 EasyEDA Pro 扩展 iframe 中读取 PCB');
+   const outlineLayer=getLayer('BOARD_OUTLINE');
+   const readPolylines=async()=>{try{return await eda.pcb_PrimitivePolyline?.getAll?.(undefined,outlineLayer)||[];}catch{return [];}};
+-  const [lines,arcs,polylines,components]=await Promise.all([
++  const [lines,arcs,polylines]=await Promise.all([
+     eda.pcb_PrimitiveLine.getAll(undefined,outlineLayer), eda.pcb_PrimitiveArc.getAll(undefined,outlineLayer),
+     readPolylines(),
+-    eda.pcb_PrimitiveComponent.getAll(),
+   ]);
+   const outline=[...lines,...arcs,...polylines];
+   const outlineBox=outline.length ? await eda.pcb_Primitive.getPrimitivesBBox(outline) : undefined;
+-  const compBoxes=[];
++  const polylineOutlines=polylines.map(p=>{try{return polygonSourceOutline(p.getState_Polygon().getSource());}catch{return {segments:[],bounds:undefined};}});
++  const exactPolylineBounds=polylineOutlines.map(o=>o.bounds).filter(Boolean);
++  let boardBounds=!lines.length&&!arcs.length&&exactPolylineBounds.length?{minX:Math.min(...exactPolylineBounds.map(b=>b.minX)),minY:Math.min(...exactPolylineBounds.map(b=>b.minY)),maxX:Math.max(...exactPolylineBounds.map(b=>b.maxX)),maxY:Math.max(...exactPolylineBounds.map(b=>b.maxY))}:outlineBox;
++
++  // Only use both sides to estimate the board extent when the outline is missing.
++  const topLayer=getLayer('TOP');
++  const components=await eda.pcb_PrimitiveComponent.getAll(boardBounds ? topLayer : undefined);
++  const topBoxes=[], fallbackBoxes=[];
+   for (const comp of components) {
++    const onTop=comp.getState_Layer()===topLayer;
++    if (boardBounds && !onTop) continue;
+     const designator=String(comp.getState_Designator?.() || ''); const name=String(comp.getState_Name?.() || comp.getState_Component?.()?.name || '');
+     const category=componentCategory(designator,name);const id=comp.getState_PrimitiveId();const b=await eda.pcb_Primitive.getPrimitivesBBox([comp]).catch(()=>undefined);if(!b)continue;
+     const pins=await eda.pcb_PrimitiveComponent.getAllPinsByPrimitiveId(id).catch(()=>undefined);const pinBox=pins?.length?await eda.pcb_Primitive.getPrimitivesBBox(pins).catch(()=>undefined):undefined;
+     const base=chooseComponentBox(b,pinBox,category),pinPoints=(pins||[]).map(p=>({x:Number(p.getState_X?.()),y:Number(p.getState_Y?.())})).filter(p=>Number.isFinite(p.x)&&Number.isFinite(p.y));
+     const region=componentRegion(base,pinPoints,category,{x:Number(comp.getState_X?.()),y:Number(comp.getState_Y?.())},Number(comp.getState_Rotation?.())||0);
+-    compBoxes.push({...region,id,designator,name,category,type:'component'});
++    if (!boardBounds) fallbackBoxes.push(region);
++    if (onTop) topBoxes.push({...region,id,designator,name,category,type:'component'});
+   }
+-  const polylineOutlines=polylines.map(p=>{try{return polygonSourceOutline(p.getState_Polygon().getSource());}catch{return {segments:[],bounds:undefined};}});
+-  const exactPolylineBounds=polylineOutlines.map(o=>o.bounds).filter(Boolean);
+-  let boardBounds=!lines.length&&!arcs.length&&exactPolylineBounds.length?{minX:Math.min(...exactPolylineBounds.map(b=>b.minX)),minY:Math.min(...exactPolylineBounds.map(b=>b.minY)),maxX:Math.max(...exactPolylineBounds.map(b=>b.maxX)),maxY:Math.max(...exactPolylineBounds.map(b=>b.maxY))}:outlineBox;
+   if(!boardBounds) {
+-    const all=[...compBoxes]; if(!all.length) throw new Error('当前 PCB 没有可识别的板框或器件');
++    const all=fallbackBoxes; if(!all.length) throw new Error('当前 PCB 没有可识别的板框或器件');
+     boardBounds=inflateBox({minX:Math.min(...all.map(x=>x.minX)),minY:Math.min(...all.map(x=>x.minY)),maxX:Math.max(...all.map(x=>x.maxX)),maxY:Math.max(...all.map(x=>x.maxY))},100);
+   }
+   const outlineSegments=[...lines.map(l=>({kind:'line',a:{x:l.getState_StartX(),y:l.getState_StartY()},b:{x:l.getState_EndX(),y:l.getState_EndY()}})),
+     ...arcs.map(a=>{const p={x:a.getState_StartX(),y:a.getState_StartY()};const q={x:a.getState_EndX(),y:a.getState_EndY()};const angle=a.getState_ArcAngle();const radius=dist(p,q)/(2*Math.max(.001,Math.abs(Math.sin(angle*Math.PI/360))));return {kind:'arc',a:p,b:q,angle,radius};})];
+   polylineOutlines.forEach(outline=>outlineSegments.push(...outline.segments));
+-  return normalizeScene({boardBounds,outlineSegments,components:compBoxes,keepouts:compBoxes});
++  return normalizeScene({boardBounds,outlineSegments,components:topBoxes,keepouts:topBoxes});
+ }
+ 
+ export function demoScene() {
+@@ -280,7 +286,9 @@ function createSvg(scene,spec,options={}) {
+   const defs=el('defs'); const mask=el('mask',{id:'manufacturing-mask',maskUnits:'userSpaceOnUse',x:0,y:0,width,height});
+   mask.append(el('path',{d:scene.boardPath,fill:'white',stroke:'black','stroke-width':Math.max(4,width*.012),'fill-rule':'evenodd'}));
+   const regionElement=(region,attrs={})=>region.points?.length?el('polygon',{points:regionPoints(region).map(p=>`${p.x},${p.y}`).join(' '),...attrs}):el('rect',{x:region.minX,y:region.minY,width:region.maxX-region.minX,height:region.maxY-region.minY,rx:Math.min(8,(region.maxX-region.minX)/4),...attrs});
+-  const activeKeepouts=spec?.kind==='raster'?[]:scene.keepouts;activeKeepouts.forEach(k=>mask.append(regionElement(k,{fill:'black'}))); defs.append(mask); svg.append(defs);
++  const clipKeepouts=spec?.kind!=='raster' || (spec.avoidKeepouts && options.rasterView!=='raw');
++  if (clipKeepouts) scene.keepouts.forEach(k=>mask.append(regionElement(k,{fill:'black'})));
++  defs.append(mask); svg.append(defs);
+   svg.append(el('path',{d:scene.boardPath,fill:options.transparent?'none':(spec?.background||'#14202b'),stroke:options.transparent?'none':'#4c6378','stroke-width':2,'fill-rule':'evenodd'}));
+   const original=el('g',{class:'original-art','data-layer':'original'}); const clipped=el('g',{mask:'url(#manufacturing-mask)','data-layer':'artwork'});
+   if(spec?.printBackground)clipped.append(el('path',{d:scene.boardPath,fill:spec.background,'fill-rule':'evenodd'}));
+@@ -311,7 +319,7 @@ function setEngine(engine){const local=engine==='local';$('localEngineBtn').clas
+ function render(){if(!state.scene)return;$('rasterViewLabel').hidden=!state.raster;const artwork=currentArtwork();const svg=createSvg(state.scene,artwork,options());svg.setAttribute('viewBox',`${state.view.x} ${state.view.y} ${state.view.w} ${state.view.h}`);$('stage').replaceChildren(svg);$('emptyState').style.display='none';
+   svg.querySelectorAll('.art-path').forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();selectPath(p.dataset.id);}));
+   if(state.spec){const report=conflictReport(state.spec,state.scene);if($('showConflicts').checked){const g=el('g',{'data-layer':'conflicts'});report.filter(r=>r.hits.length).forEach(r=>g.append(el('rect',{x:r.bbox.minX,y:r.bbox.minY,width:r.bbox.maxX-r.bbox.minX,height:r.bbox.maxY-r.bbox.minY,class:'conflict'})));svg.append(g);}renderPathList(report);$('diagnostics').textContent=diagnosticText(report);}
+-  else if(state.raster){$('pathList').replaceChildren();$('pathEditor').hidden=true;const layout=state.raster.imageLayout?`\nUNet 内核 ${state.raster.unetKernelLayout||'unknown'} · VAE ${state.raster.vaeBackend||'unknown'} · ${state.raster.vaeDecodeMode||'unknown'} · 输出 ${state.raster.declaredImageLayout||'unknown'} → ${state.raster.imageLayout}`:'';const scheduler=state.raster.scheduler?`\n调度器 ${state.raster.scheduler}`:'';const conditioning=state.raster.conditioningDelta!==undefined?`\n提示词条件差 ${state.raster.conditioningDelta.toFixed(5)} · ${state.raster.differingTokenCount} 个差异 token`:'';const constraint=state.raster.constraintMode?`\n约束 ${state.raster.constraintMode} · latent 开放率 ${Math.round((state.raster.latentSafeRatio??1)*100)}%`:'';const avoidance=state.raster.backend==='cloud'?'云端图像按提示词生成，未输入 BBOX 蒙版':state.raster.avoidKeepouts?`已将 SVG 的 ${state.scene.keepouts.length} 个器件框作为 Inpainting 背景条件输入；请检查原图中的保留效果`:'未启用 BBOX 留白';$('diagnostics').textContent=`${state.raster.backend==='cloud'?'云端图像':'本地 ONNX'} 栅格作品\n模型 ${state.raster.model.id}\nrevision ${state.raster.model.revision}\n后端 ${state.raster.backend} · ${state.raster.steps} 步 · seed ${state.raster.seed}${layout}${scheduler}${conditioning}${constraint}\n\n${avoidance}；焊盘和过孔不参与约束。`;}
++  else if(state.raster){$('pathList').replaceChildren();$('pathEditor').hidden=true;const layout=state.raster.imageLayout?`\nUNet 内核 ${state.raster.unetKernelLayout||'unknown'} · VAE ${state.raster.vaeBackend||'unknown'} · ${state.raster.vaeDecodeMode||'unknown'} · 输出 ${state.raster.declaredImageLayout||'unknown'} → ${state.raster.imageLayout}`:'';const scheduler=state.raster.scheduler?`\n调度器 ${state.raster.scheduler}`:'';const conditioning=state.raster.conditioningDelta!==undefined?`\n提示词条件差 ${state.raster.conditioningDelta.toFixed(5)} · ${state.raster.differingTokenCount} 个差异 token`:'';const constraint=state.raster.constraintMode?`\n约束 ${state.raster.constraintMode} · latent 开放率 ${Math.round((state.raster.latentSafeRatio??1)*100)}%`:'';const avoidance=state.raster.backend==='cloud'?'云端图像按提示词生成，未输入 BBOX 蒙版':state.raster.avoidKeepouts?`Inpainting 和写回蒙版已避让 ${state.scene.keepouts.length} 个顶层器件框`:'未启用 BBOX 留白';$('diagnostics').textContent=`${state.raster.backend==='cloud'?'云端图像':'本地 ONNX'} 栅格作品\n模型 ${state.raster.model.id}\nrevision ${state.raster.model.revision}\n后端 ${state.raster.backend} · ${state.raster.steps} 步 · seed ${state.raster.seed}${layout}${scheduler}${conditioning}${constraint}\n\n${avoidance}；焊盘和过孔不参与约束。`;}
+   else {$('pathList').replaceChildren();$('diagnostics').textContent='尚未生成';}
+   $('sceneStats').textContent=`板面 ${Math.round(state.scene.sourceBounds.maxX-state.scene.sourceBounds.minX)} × ${Math.round(state.scene.sourceBounds.maxY-state.scene.sourceBounds.minY)} mil\n器件框 ${state.scene.components.length}\n有效禁区 ${state.scene.keepouts.length}（仅 SVG 可见区域）\n锚点 ${state.scene.anchors.map(a=>a.name).join('、')}`;
+ }
+@@ -378,10 +386,16 @@ async function ensureLocalModel(config){if(config.localModelSource==='imported')
+ async function generateLocalArtwork(){
+   if(!state.scene)return;if(!globalThis.EdaLocalOnnx)throw new Error('本地推理模块未加载');const config=currentConfig();if(currentArtwork())pushHistory();$('generateBtn').disabled=true;$('cancelBtn').disabled=false;state.localBusy=true;state.controller=new AbortController();
+   try{
+-    await ensureLocalModel(config);state.controller.signal.throwIfAborted();config.avoidKeepouts=config.avoidKeepouts&&globalThis.EdaLocalOnnx.isInpainting(config.resolvedManifest);const constraintPkg=createManufacturingMask(state.scene,512,config.avoidKeepouts);const outputPkg=createManufacturingMask(state.scene,512,false);state.manufacturingMask=outputPkg;const prompt=localPrompt($('themePrompt').value);
++    await ensureLocalModel(config);
++    state.controller.signal.throwIfAborted();
++    config.avoidKeepouts=config.avoidKeepouts && globalThis.EdaLocalOnnx.isInpainting(config.resolvedManifest);
++    // Enforce the same mask after decoding, even when the model paints inside a keepout.
++    const outputPkg=createManufacturingMask(state.scene,512,config.avoidKeepouts);
++    state.manufacturingMask=outputPkg;
++    const prompt=localPrompt($('themePrompt').value);
+     status(prompt.hasUnsupportedChinese?'正在本地生成；本地模型不理解的中文词可能被忽略，建议改用英文…':'正在本地生成；PCB 数据不会离开设备…');
+ 
+-    const result=await globalThis.EdaLocalOnnx.generateLocal({prompt:prompt.text,negativePrompt:'text, letters, typography, thin parallel lines, vertical stripes, barcode, hatching, crosshatch, grid, checkerboard, mosaic, tiled pattern, repeating texture, scanlines, glitch, noise, malformed, blurry',seed:config.localSeed,steps:config.localSteps,guidance:config.localGuidance,backend:config.localBackend,avoidKeepouts:config.avoidKeepouts,source:localSource(config),mask:constraintPkg.mask,onProgress:p=>status(progressText(p))});
++    const result=await globalThis.EdaLocalOnnx.generateLocal({prompt:prompt.text,negativePrompt:'text, letters, typography, thin parallel lines, vertical stripes, barcode, hatching, crosshatch, grid, checkerboard, mosaic, tiled pattern, repeating texture, scanlines, glitch, noise, malformed, blurry',seed:config.localSeed,steps:config.localSteps,guidance:config.localGuidance,backend:config.localBackend,avoidKeepouts:config.avoidKeepouts,source:localSource(config),mask:outputPkg.mask,onProgress:p=>status(progressText(p))});
+     const process=processingOptions();const processedDataUrl=globalThis.EdaLocalOnnx.processLocalRaster(result.rgba,outputPkg.mask,process);
+     state.raster={kind:'raster',title:'Local ONNX Artwork',rawDataUrl:result.rawDataUrl,processedDataUrl,rawRgba:result.rgba,mask:outputPkg.mask,mapping:outputPkg.mapping,avoidKeepouts:config.avoidKeepouts,seed:result.seed,steps:result.steps,backend:result.backend,unetKernelLayout:result.unetKernelLayout,vaeBackend:result.vaeBackend,vaeDecodeMode:result.vaeDecodeMode,imageLayout:result.imageLayout,declaredImageLayout:result.declaredImageLayout,scheduler:result.scheduler,conditioningDelta:result.conditioningDelta,differingTokenCount:result.differingTokenCount,latentSafeRatio:result.latentSafeRatio,constraintMode:result.constraintMode,processing:process,model:{id:config.localModelSource==='imported'?config.importedModel:config.resolvedManifest.id,revision:config.localModelSource==='imported'?'imported':config.resolvedManifest.revision,source:config.localModelSource}};
+     state.spec=null;localStorage.setItem('easyedaColor.recentArtwork.v1',JSON.stringify({kind:'raster',seed:result.seed,steps:result.steps,backend:result.backend,model:state.raster.model,createdAt:new Date().toISOString()}));$('reprocessBtn').disabled=false;$('applyBtn').disabled=false;render();status(`本地生成完成：${result.backend} · ${result.steps} 步 · seed ${result.seed}`);
+diff --git a/iframe/index.html b/iframe/index.html
+index f48dfad..8da259e 100644
+--- a/iframe/index.html
++++ b/iframe/index.html
+@@ -26,7 +26,7 @@
+ 					<label>目标走线数量<input id="circuitDensity" type="number" min="40" max="220" /></label>
+ 					<label>线宽<input id="circuitLineWidth" type="number" min="0.7" max="4" step="0.1" /></label>
+ 					<label>器件留白间距<input id="circuitClearance" type="number" min="0" max="20" step="1" /></label>
+-					<p class="hint">尺寸以板宽 1000 的 SVG 单位计。白底会一同写回，器件 BBOX 内透明。</p>
++					<p class="hint">尺寸以板宽 1000 的 SVG 单位计。白底会一同写回，仅顶层器件 BBOX 内留白。</p>
+ 				</section>
+ 				<div id="engineSelector" class="segmented"><button id="localEngineBtn" class="active">本地 ONNX</button><button id="cloudEngineBtn">云端模型</button></div>
+ 				<section id="localSettings">
+@@ -46,7 +46,7 @@
+ 					<label>运行后端<select id="localBackend"><option value="auto">自动：WebGPU → WASM</option><option value="webgpu">WebGPU</option><option value="wasm">WASM / CPU（实验，最多 8 步）</option></select><span class="hint">CPU 可运行，但完整 FP32 模型通常需要数分钟并接近浏览器内存上限。</span></label>
+ 					<div class="row"><label>Seed<input id="localSeed" type="number" min="0" max="4294967295" /></label><button id="randomSeedBtn">随机</button></div>
+ 					<div class="row"><label>步数<input id="localSteps" type="number" min="1" max="30" /></label><label>引导强度<input id="localGuidance" type="number" min="1" max="15" step="0.5" /></label></div>
+-					<label id="avoidKeepoutsLabel" class="check"><input id="avoidKeepouts" type="checkbox" checked /> Inpainting 器件 BBOX 留白</label>
++					<label id="avoidKeepoutsLabel" class="check"><input id="avoidKeepouts" type="checkbox" checked /> Inpainting 顶层器件留白</label>
+ 					<progress id="modelProgress" value="0" max="1"></progress><p id="modelStatus" class="hint">正在检查模型缓存…</p>
+ 				</section>
+ 				<section id="cloudSettings" hidden>
+@@ -79,7 +79,7 @@
+ 				<button id="saveConfigBtn">保存配置</button>
+ 				<p class="hint">本地模式不会上传 PCB 数据；只有明确切到云端后才会发起 API 请求。</p>
+ 				<h2>预览</h2>
+-				<label class="check"><input id="showComponents" type="checkbox" checked /> 器件 BBOX</label>
++				<label class="check"><input id="showComponents" type="checkbox" checked /> 顶层器件 BBOX</label>
+ 				<label class="check"><input id="showKeepouts" type="checkbox" checked /> 禁绘区</label>
+ 				<label class="check"><input id="showOriginal" type="checkbox" /> 裁剪前图案</label>
+ 				<label id="rasterViewLabel" class="check"><select id="rasterView"><option value="processed">制造裁剪图</option><option value="raw">原始模型图</option></select></label>

@@ -1,0 +1,124 @@
+#cardsSuite{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px}
+#suiteIntro{font-size:13px;color:var(--dim);margin-bottom:14px}
+#cardsSuite article{display:flex;flex-direction:column;gap:8px;padding:18px}
+#cardsSuite h3{display:flex;align-items:center;gap:12px}
+#cardsSuite p{margin:0;flex:1}
+#cardsSuite small{color:var(--dim);font-size:12px}
+#cardsSuite button{margin-right:7px}
+#deps{padding:14px 18px;margin-bottom:14px}
+#deps{scroll-margin-top:10px}
+.depGroup{margin-top:15px}
+.depGroupTitle,.depRow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;font-size:13px}
+.depGroupTitle{padding:8px 10px;background:#f4f7f9;border-radius:7px;font-weight:600}
+.depGroupTitle span{padding:3px 7px;border-radius:5px;font-size:12px}
+.depGroupTitle .need{background:#deedff;color:#1a51aa}
+.depGroupTitle .extra{background:#e2eaf6;color:#3f597d}
+.depGroupTitle .met{color:var(--blue);margin-left:auto}
+.depRow{padding:10px;border-bottom:1px solid var(--line)}
+.depRow b{flex:1;min-width:195px;overflow-wrap:anywhere;font-weight:500}
+.depRow button{min-width:104px;padding:7px 10px}
+.depRow small,#depHint{color:var(--dim);font-size:12px}
+#outputNotice{color:#96430b;background:#fff5de;padding:9px;border-radius:7px}
+#cardsSuite footer{display:flex;flex-wrap:wrap;gap:4px}
+#cardsSuite .depOpen{color:var(--blue);margin-left:auto;margin-right:0}
+#studio{position:fixed;inset:0;background:#f4f8ff;z-index:10;display:flex;flex-direction:column}
+.studioBar{background:white;border-bottom:1px solid var(--line);padding:8px 14px;gap:8px}
+.studioBar b{margin-left:10px}
+#studioMsg{color:var(--blue);max-width:48%;font-size:13px;max-height:54px;overflow:auto;overflow-wrap:anywhere}
+#panelSpace,#panelSpace iframe{width:100%;height:100%;border:0;min-height:0;display:block}
+#panelSpace:empty,#panelSpace[hidden],#panelSpace iframe[hidden]{display:none}
+#talk{width:min(860px,96%);margin:0 auto;flex:1;min-height:0;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:18px 0}
+#talkModel{width:auto;margin:0}
+.talkOptions{flex-wrap:wrap;gap:12px}
+#thinkLabel{display:flex;align-items:center;gap:7px;margin:0 auto 0 0;cursor:pointer;color:var(--blue)}
+#thinkLabel:has(:disabled){color:var(--dim);cursor:default}
+#talkThink{width:16px;height:16px;accent-color:var(--blue);margin:0}
+#talkLog{overflow:auto;padding:6px 12px}
+#talkLog:empty:before{content:'可以直接提问，无需导入文档。\A 例如：如何检查 PCB 上的回流路径？';white-space:pre-line;display:block;text-align:center;color:var(--dim);line-height:2;margin-top:9vh}
+#talkLog article{width:fit-content;max-width:88%;padding:12px 16px;margin-bottom:15px}
+#talkLog .mine{background:var(--pale);margin-left:auto}
+#talkLog p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);line-height:1.7;margin:5px 0}
+#talk small{color:var(--dim);overflow-wrap:anywhere}
+#talk>article{padding:10px 16px}
+#talkInput{border:0;resize:none;margin:0;padding:6px 0}
+#talkSend{min-width:84px;margin-left:10px}
+#reader{display:grid;grid-template-columns:31% minmax(0,1fr);gap:22px;margin:14px;min-height:0;flex:1}
+.readerSide,.readerBody{overflow:auto;padding:2px 6px}
+.readerBody{display:flex;flex-direction:column;gap:12px}
+.readerSide input,.readerSide button{margin-bottom:10px}
+.readerSide button{padding:6px 9px}.readerSide input[type=checkbox]{width:auto}#pageNumber{width:60px}
+#answer{flex:1;min-height:100px;white-space:pre-wrap;line-height:1.9;overflow-wrap:anywhere;overflow:auto}
+#paper{height:45%;overflow:auto;border:1px solid var(--line)}
+#paper canvas{width:100%}#refList button{white-space:normal;text-align:left;overflow-wrap:anywhere;width:100%}
+#reader textarea{resize:vertical}
+.textTool{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0;margin:14px;overflow:auto}
+.textControls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.textControls label{flex:1;margin:0;min-width:125px}
+.textControls label:has(#extractPage){flex:0 1 90px;min-width:76px}
+.textControls small{align-self:center;flex:1;overflow-wrap:anywhere;color:var(--dim)}
+.textColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;flex:1;min-height:190px}
+.textColumns label{display:flex;flex-direction:column;min-height:0;margin:0}
+.textColumns textarea{resize:none;flex:1;min-height:0;line-height:1.8}
+.textColumns textarea:read-only,.textPreview{background:#f5f9ff}
+.textPreview{overflow:auto;border:1px solid var(--line);border-radius:9px}
+.textPreview canvas{width:100%}.textPreview p{padding:24px}
+@media(max-width:700px){#reader{grid-template-columns:1fr;overflow:auto}.readerSide,.readerBody{overflow:visible}#paper{height:260px}}
+/* Common conversation layout */
+#studio{background:#f4f8ff}
+#studioMsg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#ebf3ff;padding:4px 10px;border-radius:7px}
+.studioBar button,.talkOptions button,.talkOptions select{padding:7px 11px}
+#talk{grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px 0 18px}
+.talkScroll{min-height:0;position:relative}
+#talkLog{height:100%;padding:8px 4px 0;scrollbar-gutter:stable}
+#talkLog:empty:before{display:none}
+#talkLog:not(:empty)+.welcome{display:none}
+.welcome{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.welcome b{font-size:22px;color:#163257}
+.welcome p{margin:10px 0 18px}
+.welcome button{font-size:13px;color:#244976;margin:4px;background:white}
+#talkLog article{border-radius:5px 16px 16px 16px;box-shadow:0 2px 6px #16325705;margin-bottom:16px;max-width:88%;min-width:186px}
+#talkLog .mine,#readerPrompt{color:#173f83;border:1px solid #c7dcfc;background:#eaf2ff;border-radius:16px 5px 16px 16px}
+#talkLog article:not(.mine) small,.answerBar b{color:var(--blue);font-size:12px;font-weight:600}
+#talkLog p{font-size:15px;line-height:1.75}
+#talk .copyBubble,.answerBar button,#talkRetry{padding:3px 8px;background:none;border:0;font-size:12px;color:#526881}
+#talk .copyBubble:hover,.answerBar button:hover,#talkRetry:hover{background:var(--pale)}
+#talk>article,.readerComposer{background:white;border-radius:15px;border:1px solid #c5d6ed;box-shadow:0 4px 16px #16325709}
+#talk>article:focus-within,.readerComposer:focus-within{border-color:#4182ee;box-shadow:0 0 0 3px #2563eb14}
+#talkInput:focus,#reader #question:focus{outline:none}
+#talkRetry{margin-left:auto}
+#talkSend,#askDoc{font-weight:600;border-radius:10px}
+#reader{background:transparent;border:0;margin:12px;gap:14px;padding:0;grid-template-columns:minmax(240px,28%) minmax(0,1fr)}
+.readerSide{background:white;padding:14px;border:1px solid var(--line);border-radius:14px}
+.readerBody{padding:0 3px 2px;gap:10px}
+#answer{white-space:pre-wrap;min-height:unset;line-height:1.8;overflow:visible}
+#answer:empty:before{content:'输入问题后选择「仅检索」查看原文，或选择「板端问答」获取回答。';font-size:13px;color:var(--dim)}
+#readerLog{overflow:auto;flex:1;padding:16px;background:white;border:1px solid var(--line);border-radius:14px;min-height:100px}
+#readerHistory details{padding:6px 0;margin-bottom:8px;border:0;border-bottom:1px solid var(--line);color:var(--dim);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#readerHistory summary{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 0;cursor:pointer}
+#readerPrompt{padding:9px 13px;margin:0 0 12px auto;width:fit-content;max-width:92%;overflow-wrap:anywhere}
+.answerBar{margin-bottom:6px}
+#sourceExcerpt{padding:9px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8ff;max-height:180px;overflow:auto}
+#refList button{font-size:12px;color:#335578;border-color:#dee8f5}
+#refList:not(:empty):before{display:block;content:'参考来源';font-weight:600;margin:8px 0}
+#paper{border-radius:12px;height:40%;background:white}
+.readerComposer{padding:8px 12px}
+#reader #question{resize:none;border:0;margin:0;padding:4px;font-size:14px}
+.readerComposer button{padding:7px 14px}
+.readerComposer small{margin-left:auto;margin-right:12px;color:var(--dim)}
+@media(max-width:700px){#reader{grid-template-columns:1fr}.readerBody{min-height:540px}.textColumns{grid-template-columns:1fr;min-height:420px}.welcome{overflow:auto}}
+.studioBar #boardProfile{width:auto;max-width:145px;margin-left:auto;padding:6px 10px}.studioBar #studioMsg{min-width:0;margin-right:auto}.studioBar>div,.studioBar>button{flex-shrink:0}@media(max-width:760px){.studioBar{flex-wrap:wrap}.studioBar #studioMsg{order:5;max-width:100%}}
+
+.studioBar #visionModel{width:auto;max-width:205px;min-width:120px;padding:6px 9px;margin-left:auto}
+.studioBar #visionModel:not([hidden])+#boardProfile{margin-left:0}
+@media(max-width:940px){.studioBar{flex-wrap:wrap}.studioBar #studioMsg{order:6;max-width:100%}}
+
+#langDoc{display:flex;flex-direction:column;gap:12px;flex:1;min-height:230px}
+#langDoc .row{flex-wrap:wrap;gap:7px}#langDoc button,#langDoc select{padding:6px 11px;width:auto}
+#langDoc #langNumber{width:62px;padding:6px}
+#langFileName{flex:1;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;min-width:90px}
+#langDocView{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+#langDocView:not([data-mode=both]){grid-template-columns:minmax(0,1fr)}
+#langPageOriginal,#langPageResult{background:white;border-radius:6px;overflow:auto;border:1px solid #dbe6f3;min-height:0}
+#langCanvas{width:100%;display:block}#langPageResult{padding:18px 24px;font-size:15px;line-height:1.85;overflow-wrap:anywhere}
+#langPageResult h3{border-bottom:1px solid #dee8f5;padding-bottom:12px;font-size:14px;color:#2055bd}
+#pdfTranslation:not(.markdown){white-space:pre-wrap}

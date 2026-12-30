@@ -1,0 +1,90 @@
+<section id="suite" hidden>
+<div class="row title"><h2>AI 增强</h2><button data-tab="ai">单模型推理 →</button></div>
+<div id="suiteIntro" class="row"><span>板端推理 · 仅向当前泰山派发送选中的资料</span><button data-tab="models">已安装模型</button></div>
+<article id="deps" hidden>
+<div class="row"><h3 id="depTitle"></h3><button id="depClose">收起</button></div>
+<p id="depHint"></p><div id="depRows"></div>
+</article>
+<div id="cardsSuite"></div>
+</section>
+<div id="studio" hidden>
+<div class="row studioBar"><div><button id="studioBack">← 返回</button> <b id="studioTitle"></b></div><span id="studioMsg"></span><select id="visionModel" aria-label="单图模型" title="单张图片的推理模型。RKNN 固定缩放至 448 × 448。多页与复杂建模需另外的模型。" hidden></select><select aria-label="板端推理策略" id="boardProfile" title="按芯片和可用内存调整视觉输入、检索片段与丝印默认步数。精细模式可复核小字。"><option value="auto">板端 · 自动</option><option value="fast">板端 · 快速</option><option value="fine">板端 · 精细</option></select><button id="studioModels">模型依赖</button><button id="studioTasks" data-tab="tasks">任务栏<span class="taskBadge" hidden></span></button></div>
+<div id="jobProgress" role="region" aria-label="当前任务" hidden>
+  <div class="jobInfo">
+    <span class="jobSource"></span>
+    <strong class="jobModel"></strong><span class="jobDevice"></span>
+    <span class="jobClock" title="已用时间">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+      <span class="jobTime" role="timer" aria-label="已用时间"></span>
+    </span>
+    <button id="jobCancel" type="button" hidden>结束任务</button>
+  </div>
+  <div class="jobMeter">
+    <span class="jobStage" role="status"></span>
+    <progress max="100" aria-label="任务总进度"></progress>
+    <span class="jobPercent"></span>
+  </div>
+  <div id="jobError" role="alert" hidden></div>
+</div>
+<div id="panelSpace"></div>
+<article id="lang" class="textTool" hidden>
+ <div class="textControls">
+  <label>目标语言<select id="langTo"><option>简体中文</option><option>英语</option><option>日语</option><option>德语</option><option>法语</option><option>韩语</option></select></label>
+  <label>翻译模型<select id="langModel"><option value="auto">自动 · 优先 NPU</option></select></label>
+  <input id="langFile" type="file" accept=".pdf,application/pdf" hidden><button id="openPdf">打开 PDF</button><button id="fromSheet">读取手册本页</button><button id="langStart" class="primary">开始翻译</button>
+ </div>
+ <div id="langDoc" hidden>
+  <div class="row"><strong id="langFileName"></strong><button id="langPrev">上页</button><input type="number" id="langNumber" aria-label="PDF 页码" min="1" value="1"><span id="langPageTotal"></span><button id="langNext">下页</button>
+   <select id="pdfMode" aria-label="阅读方式"><option value="both">双语对照</option><option value="translated">仅译文</option><option value="original">仅原文</option></select><button id="langAll">翻译全文</button><button id="langStop" hidden>停止</button><button id="closePdf">返回文本</button></div>
+  <div id="langDocView"><div id="langPageOriginal"><canvas id="langCanvas"></canvas></div><div id="langPageResult"><h3 id="langPageTitle"></h3><div id="pdfTranslation"></div></div></div>
+ </div>
+ <div class="textColumns" id="langInputMode">
+  <label>原文 · 自动识别语言<textarea id="langSource" placeholder="输入或粘贴原文，或从文本提取工具转入。" maxlength="30000"></textarea></label>
+  <label>译文<textarea id="langResult" readonly placeholder="译文将分段显示在这里"></textarea><div class="mdPreview" id="langPreview" hidden></div></label>
+ </div>
+ <div class="textControls"><small id="langStatus" role="status">较长内容将分段翻译。请核对料号、参数和单位。</small><button id="langToggle">预览 MD</button><button id="langMd">保存 MD</button><button id="langExport">保存译文 TXT</button></div>
+</article>
+<article id="extract" class="textTool" hidden>
+ <div class="textControls">
+  <label>PDF 或图片<input id="extractFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp"></label>
+  <label>页码<input type="number" id="extractPage" min="1" value="1" disabled></label>
+  <button id="extractAll" disabled>提取全文</button><button id="extractOCR" class="primary" disabled>本页图片识别</button>
+ </div>
+ <div class="textColumns">
+  <div class="textPreview"><canvas id="extractCanvas" hidden></canvas><p id="extractEmpty">导入 PDF 自动提取当前页文字，扫描页或图片需点击「本页图片识别」。</p></div>
+  <label>提取结果 · 可编辑<textarea id="extractResult" placeholder="提取的文字显示在这里"></textarea><div class="mdPreview" id="extractPreview" hidden></div></label>
+ </div>
+ <div class="textControls"><small id="extractStatus" role="status">PDF 文本层无需模型。图片识别使用板端 Qwen3-VL。</small><button id="extractToggle">预览 MD</button><button id="extractMd">保存 MD</button><button id="extractExport">保存文本 TXT</button><button id="extractSend">转到翻译</button></div>
+</article>
+<div id="talk" hidden>
+ <div class="row talkOptions"><select id="talkModel" aria-label="问答模型"><option value="auto">自动选择 · 优先 NPU</option></select><label id="thinkLabel"><input type="checkbox" id="talkThink">启用思考</label><button id="talkExport" hidden>导出 MD</button><button id="talkClear">清空对话</button></div>
+ <div class="talkScroll"><div id="talkLog" role="log" aria-label="对话记录"></div><div class="welcome"><b>想讨论什么设计问题？</b><p>从下面选择一个问题，或直接输入。对话仅在本次连接保留。</p><div><button>如何检查 PCB 的回流路径？</button><button>两只 100 Ω 电阻并联是多少？</button><button>I²C 上拉电阻怎么选？</button></div></div></div>
+ <article>
+  <textarea id="talkInput" rows="3" placeholder="输入问题，按 Ctrl + Enter 发送" aria-label="输入问题"></textarea>
+  <div class="row"><small id="talkHint" role="status"></small><button id="talkRetry" hidden>重新回答</button><button id="talkSend" class="primary">发送 ↑</button></div>
+ </article>
+</div>
+<article id="reader" hidden>
+<div class="readerSide">
+<h3 id="readTitle"></h3>
+<label id="importText">导入 Markdown / TXT<input id="md" type="file" accept=".md,.txt" multiple></label>
+<button id="clearDocs">移除导入文档</button>
+<label id="useBook"><input type="checkbox" id="builtins" checked> 搜索内置嘉立创 EDA 文档</label>
+<div id="pdfTools">
+<label>导入数据手册<input id="pdf" type="file" accept=".pdf"></label>
+<div class="row"><button id="prevPage">上页</button><input aria-label="页码" id="pageNumber" type="number" min="1" value="1"><span id="pageCount"></span><button id="nextPage">下页</button></div>
+<button id="translate">翻译本页</button> <button id="look">看图问答</button>
+</div>
+<label>文本问答模型<select id="textModel"><option value="auto">自动 · 优先 NPU</option></select></label>
+<p id="readCount"></p>
+<div id="refList"></div><div id="sourceExcerpt" hidden></div>
+</div>
+<div class="readerBody">
+<div id="paper" hidden><canvas></canvas></div>
+<div id="readerLog" role="log" aria-label="问答记录"><div id="readerHistory"></div><div id="readerPrompt" hidden></div><div class="row answerBar"><b id="answerModel">本地问答</b><button id="answerExport" hidden>保存 MD</button><button id="answerCopy" hidden>复制回答</button></div><div id="answer" role="status"></div></div>
+<div class="readerComposer">
+<textarea rows="2" placeholder="输入问题，按 Ctrl + Enter 提问" id="question" maxlength="1024"></textarea>
+<div class="row"><button id="searchOnly">仅检索</button><small>Ctrl + Enter</small><button id="askDoc" class="primary">板端问答</button></div></div>
+</div>
+</article>
+</div>

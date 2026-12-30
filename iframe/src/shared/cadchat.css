@@ -1,0 +1,10 @@
+#transcript,#chat-log{background:#f5f8ff!important;border-radius:10px;scrollbar-gutter:stable;padding:10px!important}
+#transcript>p,#transcript>div,#chat-log .message{width:fit-content;max-width:95%;line-height:1.62!important;background:white!important;color:#163257!important;border:1px solid #dbe6f3;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:4px 12px 12px 12px!important;padding:9px 12px!important;font-size:13px!important}
+#transcript .user,#chat-log [data-role=user]{margin-left:auto;background:#e5efff!important;border-color:#c5dafb;border-radius:12px 4px 12px 12px!important}
+#transcript:empty:before,#chat-log:empty:before{display:block;color:#516988;font-size:12px;line-height:1.65;content:"生成模型后可继续调整。例：把整体高度增加 0.5 mm。"}
+#transcript:empty:before{content:"可指定外壳尺寸和开孔要求。例：把 USB 开孔加宽 1 mm。"}
+#chat-input,#command{outline:none!important;border-color:#cbdcf4!important;line-height:1.6;font-size:13px;border-radius:10px}
+#chat-input:focus,#chatForm:focus-within{box-shadow:0 0 0 2px #2563eb19;border-color:#2563eb!important}
+#send,#chat-send{background:#2563eb;color:white;border-radius:8px;border:0}
+#send:not(:disabled):hover,#chat-send:not(:disabled):hover{background:#1d4ed8}
+#chat-send:disabled,#send:disabled{opacity:.45}

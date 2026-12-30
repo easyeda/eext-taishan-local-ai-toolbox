@@ -1,0 +1,23 @@
+<button id="reviewShape" type="button">校对尺寸</button>
+<dialog id="shapeForm">
+<style>
+#shapeForm{width:min(685px,86vw);max-height:86vh;overflow:auto;border:1px solid #b9cfce;border-radius:14px;padding:22px;color:#17364c}
+#shapeForm [hidden]{display:none!important}
+#shapeForm .shapeRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#shapeForm .shapeRow strong{font-size:17px;margin-right:auto}
+#shapeForm p{margin:12px 0;line-height:1.55;font-size:13px}
+#shapeForm #shapeError{color:#a13e24}
+#shapeForm #shapeHint{padding:10px 12px;background:#edf7f6;color:#236563;border-radius:7px}
+#shapeForm #shapeFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+#shapeForm #shapeFields label{display:grid;gap:6px;color:#4e667b;font-size:13px}
+#shapeForm input,#shapeForm select{background:white;border:1px solid #bbccdc;border-radius:6px;color:#13364e;font:inherit;padding:7px;min-width:0}
+#shapeForm #shapeFields input{width:100%;box-sizing:border-box}
+</style>
+<div class="shapeRow"><strong>校对 3D 尺寸</strong>
+<label>机械图页码 <input id="shapePage" type="number" value="1" min="1" style="width:68px"></label>
+<select id="shapeKind" aria-label="建模方式"><option value="json">自定义实体 · JSON</option><option value="body">矩形本体</option><option value="array">底面矩形触点阵列</option><option value="wing">两侧弯脚</option></select></div>
+<p id="shapeHint"></p><div id="shapeFields" hidden></div>
+<textarea id="shapeData" rows="13" spellcheck="false" style="width:100%;font-family:Consolas,monospace" placeholder='{"name":"器件名称","size":[4,3,1],"parts":[{"kind":"box","role":"body","size":[4,3,1],"at":[-2,-1.5,0]}]}'></textarea>
+<p id="shapeError" role="status"></p><div class="shapeRow"><button id="buildChecked" class="primary" type="button">重建并预览</button>
+<button type="button" onclick="document.getElementById('shapeForm').close()">取消</button></div>
+</dialog>

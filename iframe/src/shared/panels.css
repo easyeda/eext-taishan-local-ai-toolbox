@@ -1,0 +1,119 @@
+/* Scope the shared chrome to generated tool frames. Leave drawings, swatches,
+   dimensional axes, alerts and Markdown code styles under their own controls. */
+:root[data-tsp-panel] {
+	color-scheme: light;
+	--action: #2563eb;
+	--line: #dbe6f3;
+	--muted: #526b8b;
+	--tsp-text: #163257;
+	--tsp-hover: #1d4ed8;
+	--tsp-wash: #edf4ff;
+	--tsp-edge: #bdcfe9;
+	background: #f5f8ff;
+	color: var(--tsp-text);
+	accent-color: var(--action);
+}
+[data-tsp-panel] :is(button, select, input, textarea, summary):focus-visible {
+	outline: 2px solid var(--action);
+	outline-offset: 2px;
+}
+[data-tsp-panel] :is(input[type="text"], input[type="number"], textarea, select):focus {
+	border-color: var(--action);
+	box-shadow: 0 0 0 2px #2563eb1a;
+}
+[data-tsp-panel] button.primary {
+	background: var(--action);
+	border-color: var(--action);
+	color: white;
+}
+[data-tsp-panel] button.primary:not(:disabled):hover {
+	background: var(--tsp-hover);
+	border-color: var(--tsp-hover);
+}
+
+/* Enclosure and device tools */
+[data-tsp-panel="shell"] .tabs { background: var(--tsp-wash); }
+[data-tsp-panel="shell"] .item.selected { border-color: #84adf8; }
+[data-tsp-panel="device"] :is(section, #operation-feedback, #shapeForm) { border-color: var(--line); }
+[data-tsp-panel="device"] #shapeForm #shapeHint { color: #214b88; background: var(--tsp-wash); }
+[data-tsp-panel="device"] #workflow-progress:not([hidden]) { accent-color: var(--action); }
+[data-tsp-panel="device"] #operation-feedback[data-error=true] #workflow-progress { accent-color: #9a181c; }
+[data-tsp-panel="device"] button:not(.primary) { border-color: var(--tsp-edge); }
+:is([data-tsp-panel="shell"], [data-tsp-panel="device"]) button:not(.primary, .mdCopy, :disabled):hover {
+	background: var(--tsp-wash);
+	border-color: #8ab1f8;
+	color: var(--tsp-hover);
+}
+
+/* The silkscreen editor ships with dark chrome. Never recolor #stage or its SVG. */
+[data-tsp-panel="ink"] :is(.topbar, .panel) { background: white; border-color: var(--line); }
+[data-tsp-panel="ink"] :is(.panel h2, .stats, label) { color: var(--tsp-text); }
+[data-tsp-panel="ink"] :is(.hint, .topbar p, .badge, #diagnostics, #emptyState) { color: var(--muted); }
+[data-tsp-panel="ink"] .stage-wrap { background: #edf3fc; }
+[data-tsp-panel="ink"] :is(.file-button, button:not(.primary, .active), select, textarea,
+	input:not([type="color"], [type="checkbox"], [type="range"])) {
+	background: white;
+	color: var(--tsp-text);
+	border-color: var(--tsp-edge);
+}
+[data-tsp-panel="ink"] button.danger { color: #b91c1c; border-color: #f6bebe; }
+[data-tsp-panel="ink"] button.danger:not(:disabled):hover { background: #fff1f1; }
+[data-tsp-panel="ink"] :is(.file-button, button:not(.primary, .danger, .active, :disabled)):hover,
+[data-tsp-panel="ink"] .path-item:hover {
+	background: var(--tsp-wash);
+	color: var(--tsp-hover);
+	border-color: #8ab1f8;
+}
+[data-tsp-panel="ink"] .segmented button.active { color: white; background: var(--action); }
+[data-tsp-panel="ink"] .path-item { border-color: var(--line); }
+[data-tsp-panel="ink"] .path-item.selected { background: var(--tsp-wash); border-color: var(--action); }
+
+/* Symbol and footprint editors */
+:is([data-tsp-panel="symbol"], [data-tsp-panel="footprint"]) body { color: var(--tsp-text); background: white; }
+[data-tsp-panel] :is(.controls-section, .table-controls, .left-panel, .image-navigation) {
+	background: white;
+	border-color: var(--line);
+}
+[data-tsp-panel] :is(.control-buttons, .table-controls, .nav-controls) button:not(:disabled) {
+	color: var(--tsp-hover);
+	border-color: var(--tsp-edge);
+	background: white;
+}
+[data-tsp-panel] :is(.control-buttons, .table-controls, .nav-controls) button:not(:disabled):hover {
+	border-color: var(--action);
+	background: var(--tsp-wash);
+}
+[data-tsp-panel] :is(#search-position, #create-footprint, #create-symbol):not(:disabled),
+[data-tsp-panel] #rkEntry #rkWrite { background: var(--action); border-color: var(--action); color: white; }
+[data-tsp-panel] #rkEntry #rkWrite:not(:disabled):hover,
+[data-tsp-panel] :is(#search-position, #create-footprint, #create-symbol):not(:disabled):hover {
+	background: var(--tsp-hover);
+	border-color: var(--tsp-hover);
+	color: white;
+}
+[data-tsp-panel] :is(.controls-section, .table-controls) button:disabled {
+	background: #f5f8fc;
+	border-color: var(--line);
+	color: #74849d;
+}
+[data-tsp-panel] #rkEntry { color: var(--tsp-text); border-color: var(--line); }
+[data-tsp-panel] #rkEntry input { border-color: var(--tsp-edge); }
+[data-tsp-panel] #rkEntry button { color: var(--tsp-hover); background: var(--tsp-wash); border-color: var(--tsp-edge); }
+[data-tsp-panel] .image-display { background: #f7faff; border-color: var(--tsp-edge); }
+[data-tsp-panel] .image-display:is(:hover, .highlight) { background: var(--tsp-wash); border-color: var(--action); }
+[data-tsp-panel] .pin-table :is(th, td) { border-color: var(--line); }
+[data-tsp-panel] .pin-table th { background: var(--tsp-wash); color: var(--tsp-text); }
+[data-tsp-panel] .pin-table tr:nth-child(even) { background: #f7faff; }
+[data-tsp-panel] .pin-table tr:hover { background: var(--tsp-wash); }
+
+/* Keep the silk editor actions available when the progress toolbar wraps. */
+@media(max-width:780px){
+  [data-tsp-panel="ink"] body{display:flex;flex-direction:column}
+  [data-tsp-panel="ink"] .topbar{height:auto;align-items:stretch;flex-direction:column;gap:7px;padding:8px 10px}
+  [data-tsp-panel="ink"] .topbar h1{display:none}
+  [data-tsp-panel="ink"] .topbar p{margin:0;max-height:38px;overflow:auto;overflow-wrap:anywhere}
+  [data-tsp-panel="ink"] .actions{gap:5px;flex-wrap:wrap}
+  [data-tsp-panel="ink"] .actions button{font-size:12px;padding:6px 7px;white-space:nowrap}
+  [data-tsp-panel="ink"] main{height:auto;flex:1;min-height:0;grid-template-columns:minmax(176px,43%) minmax(0,1fr)}
+  [data-tsp-panel="ink"] .panel{padding-inline:9px}
+}

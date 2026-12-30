@@ -1,0 +1,11 @@
+<section id="fluxBox" hidden>
+ <label id="fluxUpload">底图 · PNG 或 JPEG<input type="file" accept="image/png,image/jpeg" id="fluxFile"></label>
+ <label id="fluxLayout">板端构图<select id="fluxModel"></select></label>
+ <div id="fluxText">
+  <label>画面描述<textarea id="fluxPrompt" maxlength="600" rows="4" placeholder="例如，青绿色山脉与金色日出，远景云海"></textarea></label>
+  <label>随机种子<input type="number" id="fluxSeed" min="0" max="2147483647" value="37"></label>
+  <label class="check"><input type="checkbox" id="fluxExpand"> Qwen3.5 扩写提示词</label>
+ </div>
+ <p class="hint" id="fluxHint"></p>
+ <p class="hint">使用顶层器件和板框估算可印区域。写回前请检查焊盘、过孔、开槽与原丝印。</p>
+</section>

@@ -1,0 +1,33 @@
+# SDK build products and test runs
+/node_modules/
+/dist/
+/tmp/
+/coverage/
+/build/*
+!/build/*.ts
+!/build/dist/
+/build/dist/*
+!/build/dist/.gitignore
+/iframe/index.html
+/iframe/modules/
+/release/
+.eslintcache
+debug.log
+*.tsbuildinfo
+
+# Python environments and local build caches
+/.venv/
+/.pack/
+/.research/
+/eext-color-silkscreen-generator/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.spec
+.env
+.env.*
+*.pem
+*.key
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

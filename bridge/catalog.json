@@ -1,0 +1,1820 @@
+{
+  "cpu_chat": {
+    "owner": "Qwen",
+    "repo": "Qwen3-VL-2B-Instruct-GGUF",
+    "rev": "52d6c8ffea26cc873ac5ad116f8631268d7eb503",
+    "tasks": [],
+    "files": {
+      "Qwen3VL-2B-Instruct-Q4_K_M.gguf": [
+        1107409952,
+        "089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae"
+      ],
+      "README.md": [
+        7855,
+        "2735c96013b5cf92662de9ea896c6d3c7b9adf03"
+      ],
+      "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf": [
+        445053216,
+        "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82"
+      ]
+    },
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "chat"
+  },
+  "cpu_small": {
+    "repo": "bge-small-zh-v1.5-ONNX",
+    "rev": "88d1b438c9c44428e0f7578c6ac3cd8e6d4edeae",
+    "tasks": [],
+    "files": {
+      "README.md": [
+        1117,
+        "bca6202d8707c52cb8b9d16b49acf222477ee674"
+      ],
+      "config.json": [
+        931,
+        "56e1c88162c90f7921f2109c0c3b9c5af0bc216b"
+      ],
+      "onnx/model_quantized.onnx": [
+        57235512,
+        "61b3b68f52caa430a0d547fa8d1070ffd6096b1152bd10903793bc8444be2cda"
+      ],
+      "tokenizer.json": [
+        439125,
+        "cdb3043fc938fc918c06e66cf704c2ba58f88747"
+      ]
+    },
+    "kind": "embedding",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_draw": {
+    "owner": "JasonYANG170",
+    "repo": "sd15-text-to-image-onnx-fp32",
+    "rev": "fcfd6132c8b1341a95a7996f5e7dd6ccb38e2de2",
+    "tasks": [],
+    "files": {
+      "LICENSE.txt": [
+        14385,
+        "0e609df0d8cd3b5d11a1ea962a56b604b70846a5"
+      ],
+      "README.md": [
+        807,
+        "53986e1199eb89af51bb000bbd65ca1782312510"
+      ],
+      "SHA256SUMS": [
+        1420,
+        "f651320cd0cb6019c4778ad7c07ea4a8f0e057e3"
+      ],
+      "model_index.json": [
+        541,
+        "daf7e2e2dfc64fb437a2b44525667111b00cb9fc"
+      ],
+      "scheduler/scheduler_config.json": [
+        389,
+        "7edee2bd288ac3f35e20654c2e2c11a77d801f81"
+      ],
+      "text_encoder/config.json": [
+        615,
+        "2e15a403733f1c4dc12a63080043de95310c8a09"
+      ],
+      "text_encoder/model.onnx": [
+        492481988,
+        "f733b4c88a6e45e88460e00d683a465b546ac7b8c307db4a3b33c49f939a9789"
+      ],
+      "tokenizer/merges.txt": [
+        573514,
+        "1876098c4dcbf22af518537b3bd63102a05e1313"
+      ],
+      "tokenizer/special_tokens_map.json": [
+        496,
+        "ad919e089d4d032a933a2a9087de2857d55af3bc"
+      ],
+      "tokenizer/tokenizer_config.json": [
+        766,
+        "746767be22b2427526d450b54ed112546516068c"
+      ],
+      "tokenizer/vocab.json": [
+        1109372,
+        "521b2c5def638d17b1e463ce25597140a1720005"
+      ],
+      "unet/config.json": [
+        1976,
+        "61df7fdbcdba9fc09b7e376b9d0244499053a56c"
+      ],
+      "unet/model.onnx": [
+        1973329,
+        "af346332c7f3c0223d4924191526f1b9bc8ea8d9e05627c0cedc05bf7b7cfe37"
+      ],
+      "unet/model.onnx_data": [
+        3438083840,
+        "1b6a21409483a0b91b0cc993f6c24f537b673d30a1d0ba4db7ad3a48e1f58f99"
+      ],
+      "vae_decoder/config.json": [
+        930,
+        "614c371fa8b98ace1978ce6b224971bb5853e5e7"
+      ],
+      "vae_decoder/model.onnx": [
+        265178525,
+        "668fa7d9b511fa5ce87280b4f0b0e5177483de7c3ffea7166b47c2b7284a47f2"
+      ],
+      "vae_encoder/config.json": [
+        930,
+        "614c371fa8b98ace1978ce6b224971bb5853e5e7"
+      ],
+      "vae_encoder/model.onnx": [
+        136773617,
+        "8912a7e136a1c3ea21699d170a0e98e89608f8eb8213ba27f7e1a2709aebc517"
+      ]
+    },
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "sd"
+  },
+  "cpu_paint": {
+    "owner": "JasonYANG170",
+    "repo": "sd15-inpainting-onnx-fp32",
+    "rev": "2b359848e4b1d2ac7142bcb9c07e639af480babf",
+    "tasks": [],
+    "files": {
+      "LICENSE.txt": [
+        14385,
+        "0e609df0d8cd3b5d11a1ea962a56b604b70846a5"
+      ],
+      "README.md": [
+        816,
+        "62d13924178d87add99476dc793947375a893aa2"
+      ],
+      "SHA256SUMS": [
+        1420,
+        "f151f0b91d20f594e81bc12a309e1bd906046380"
+      ],
+      "model_index.json": [
+        548,
+        "1dda6689b6bed16a8b69f3df22fdc06983de68da"
+      ],
+      "scheduler/scheduler_config.json": [
+        389,
+        "7edee2bd288ac3f35e20654c2e2c11a77d801f81"
+      ],
+      "text_encoder/config.json": [
+        615,
+        "2e15a403733f1c4dc12a63080043de95310c8a09"
+      ],
+      "text_encoder/model.onnx": [
+        492481988,
+        "f733b4c88a6e45e88460e00d683a465b546ac7b8c307db4a3b33c49f939a9789"
+      ],
+      "tokenizer/merges.txt": [
+        573514,
+        "1876098c4dcbf22af518537b3bd63102a05e1313"
+      ],
+      "tokenizer/special_tokens_map.json": [
+        496,
+        "ad919e089d4d032a933a2a9087de2857d55af3bc"
+      ],
+      "tokenizer/tokenizer_config.json": [
+        766,
+        "746767be22b2427526d450b54ed112546516068c"
+      ],
+      "tokenizer/vocab.json": [
+        1109372,
+        "521b2c5def638d17b1e463ce25597140a1720005"
+      ],
+      "unet/config.json": [
+        1973,
+        "76f8b4d8b18d0550191a4f726b927f384ad29130"
+      ],
+      "unet/model.onnx": [
+        1973332,
+        "d6abc46fc2bf96e4fca7dff950beaa67646f9bd0bdd93fcf8621ef122ae8feab"
+      ],
+      "unet/model.onnx_data": [
+        3438141440,
+        "df01d68458269b62670c8e287743c2a59f613b21039a5d8937ef2d522c677fe9"
+      ],
+      "vae_decoder/config.json": [
+        927,
+        "d91fa653215d778b0e65146ab318ed21190740b6"
+      ],
+      "vae_decoder/model.onnx": [
+        265178525,
+        "668fa7d9b511fa5ce87280b4f0b0e5177483de7c3ffea7166b47c2b7284a47f2"
+      ],
+      "vae_encoder/config.json": [
+        927,
+        "d91fa653215d778b0e65146ab318ed21190740b6"
+      ],
+      "vae_encoder/model.onnx": [
+        136773617,
+        "8912a7e136a1c3ea21699d170a0e98e89608f8eb8213ba27f7e1a2709aebc517"
+      ]
+    },
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "sd"
+  },
+  "symbol": {
+    "repo": "Qwen3-VL-4B-EDA-Symbol-RKNN-RKLLM",
+    "tasks": [
+      "symbol"
+    ],
+    "rev": "01f2115dc4271ac78e8ce2c3a6b96775b1c89a4b",
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        2752,
+        "f8109c2d25f50725a7c676997fe72c064619c4ae"
+      ],
+      "qwen_vl.cpp": [
+        8838,
+        "44d62940ec94e8bd75fe638d8e7882bf2ba1c61a"
+      ],
+      "qwen_vl.so": [
+        67488,
+        "62b4e2b16d7808937717c558c8bea3b6ec8309e7"
+      ],
+      "rk3576/model.rkllm": [
+        2930168556,
+        "45d83ed5abaa64e2b13993f4fe45fcb4a576e6cb541ed2667d543aa07cbee9e4"
+      ],
+      "rk3576/vision.rknn": [
+        890362364,
+        "7b22d9ecb24452732b60ad64486ec591af49f9d4e21b6169b3c091730b13cdd6"
+      ],
+      "rk3588/model.rkllm": [
+        4821165084,
+        "a3651e49a47ce55c7fb1f9aea6cbe27da204265ce6c47d2db5629f4f7e4adbaf"
+      ],
+      "rk3588/vision.rknn": [
+        865217020,
+        "7fbf8aabeba23cdcb9fa739d92cae06f4ef1fced81c55eba2410dfb7ee6d26ee"
+      ],
+      "run_rk.py": [
+        8337,
+        "70ea369779b35b54cc2ce68cc82fae9ec6d20ad5"
+      ],
+      "task.json": [
+        633,
+        "cb68a1b86db7092043d92c8bc37b3d9f97fb29de"
+      ]
+    },
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "footprint": {
+    "repo": "Qwen3-VL-4B-EDA-Footprint-RKNN-RKLLM",
+    "tasks": [
+      "direct",
+      "measured",
+      "scaled",
+      "scaled_measured"
+    ],
+    "rev": "3c02d0d9abae1818cf7f41842b54372e6d2dcf70",
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        2892,
+        "0166f3d0884cc463542849e5227d470fcf37f777"
+      ],
+      "qwen_vl.cpp": [
+        8838,
+        "44d62940ec94e8bd75fe638d8e7882bf2ba1c61a"
+      ],
+      "qwen_vl.so": [
+        67488,
+        "62b4e2b16d7808937717c558c8bea3b6ec8309e7"
+      ],
+      "rk3576/model.rkllm": [
+        2930168556,
+        "ff9473b41aa941e418894c23817f80afec509169d90ffd3560cffa7b8adba09b"
+      ],
+      "rk3576/vision.rknn": [
+        890362364,
+        "7b22d9ecb24452732b60ad64486ec591af49f9d4e21b6169b3c091730b13cdd6"
+      ],
+      "rk3588/model.rkllm": [
+        4821165084,
+        "8185e6b4bd1d1f4a0e3240bfd4362f4f1e77faffaa0301f448c9fe043cfa905d"
+      ],
+      "rk3588/vision.rknn": [
+        865217020,
+        "7fbf8aabeba23cdcb9fa739d92cae06f4ef1fced81c55eba2410dfb7ee6d26ee"
+      ],
+      "run_rk.py": [
+        8337,
+        "70ea369779b35b54cc2ce68cc82fae9ec6d20ad5"
+      ],
+      "task.json": [
+        1814,
+        "12df9384e212e5f33531b1cf904e0717574a62bd"
+      ]
+    },
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "component": {
+    "repo": "Qwen3-VL-4B-Component3D-RKNN-RKLLM",
+    "tasks": [
+      "quad",
+      "dual",
+      "small"
+    ],
+    "rev": "b9537db49602b072ed9e688df7b52fa75ee89867",
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        3078,
+        "c4a73676baa3524dc767fac961ae63a669ac5c17"
+      ],
+      "qwen_vl.cpp": [
+        10753,
+        "d0b7d61c24b390b0fdbc20da279f8e7be910df64"
+      ],
+      "qwen_vl.so": [
+        67488,
+        "ec1b8eee41d128b3bb1296d45b6c56938f6f22ca"
+      ],
+      "rk3576/model.rkllm": [
+        2930168556,
+        "179c612f64382228cda2db417ea74a92598f3999ea738b7002805dc2fd409048"
+      ],
+      "rk3576/vision.rknn": [
+        890362364,
+        "7b22d9ecb24452732b60ad64486ec591af49f9d4e21b6169b3c091730b13cdd6"
+      ],
+      "rk3588/model.rkllm": [
+        4821165084,
+        "be0275ce509ee14771e66ae14dc3972ce0e1448d6d741da4fe7649e75e0ac635"
+      ],
+      "rk3588/vision.rknn": [
+        865217020,
+        "7fbf8aabeba23cdcb9fa739d92cae06f4ef1fced81c55eba2410dfb7ee6d26ee"
+      ],
+      "run_rk.py": [
+        8928,
+        "8896f9d6ad042f030acc2aa6fb1c228b7520a376"
+      ],
+      "task.json": [
+        2078,
+        "7a176b9a9eefefbc0f421d20e8f398d94bc35788"
+      ]
+    },
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "layout": {
+    "repo": "Qwen3-VL-8B-PCB-Layout-RKNN-RKLLM",
+    "tasks": [
+      "style",
+      "route",
+      "layout",
+      "via",
+      "pair",
+      "layer"
+    ],
+    "rev": "6d8c95cca9c759fa340d01445bb2c5bdc8515a1a",
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        2894,
+        "60acdbde5da3d53915b5efef73173819faafe3b7"
+      ],
+      "qwen_vl.cpp": [
+        8838,
+        "44d62940ec94e8bd75fe638d8e7882bf2ba1c61a"
+      ],
+      "qwen_vl.so": [
+        67488,
+        "62b4e2b16d7808937717c558c8bea3b6ec8309e7"
+      ],
+      "rk3576/model.rkllm": [
+        5283038092,
+        "0796abe022d91da6ba2925b2fa64fc5bc66897656c6367960c521bf5f225ce6f"
+      ],
+      "rk3576/vision.rknn": [
+        1207455612,
+        "21ce7dffd3fccb0bd62d73a25ddc82d6ed542479726eac060e678ba7c3b8bd92"
+      ],
+      "rk3588/model.rkllm": [
+        8836619180,
+        "ad5a0f09e4abf5536de8b22560d7251ce09ab22986c796d1a0a43bbd44809d58"
+      ],
+      "rk3588/vision.rknn": [
+        1186007804,
+        "18df6ac98d827d96c95facd14fe6cb9841b44943cc74957abde40e1828d8d6e7"
+      ],
+      "run_rk.py": [
+        8337,
+        "70ea369779b35b54cc2ce68cc82fae9ec6d20ad5"
+      ],
+      "task.json": [
+        1695,
+        "3c98c03e03b4e68a95ece723f69b26c69b242c7c"
+      ]
+    },
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "silk": {
+    "repo": "FLUX.2-klein-4B-EDA-Silkscreen-RKNN-RKLLM",
+    "rev": "bfa14ca8939e655174a9c044362005ee77aa9c26",
+    "tasks": [],
+    "files": {
+      "README.md": [
+        3065,
+        "a2eef2e5c5850b34ad8d6e20ea024c41441905e6"
+      ],
+      "examples/demo.json": [
+        1201,
+        "adee4cecc1a6140fd1581f56fb47354abd48612c"
+      ],
+      "models/layout.npz": [
+        1068,
+        "2c087866e06a175d75ccff63105bcb351a0a591dd34190ce5a57abd81e71c672"
+      ],
+      "models/rockchip/rk3576/layout.rknn": [
+        50360,
+        "ec0e9914f1823764b298dfaa1fcadf9d9b04ecd8"
+      ],
+      "models/rockchip/rk3588/layout.rknn": [
+        38840,
+        "da035d3bf06e8600023e9063c74dc27434ae9a57"
+      ],
+      "models/rockchip/validation.json": [
+        2996,
+        "b2fc0948fe7e4585c7ee95a08f0698797cc221f5"
+      ],
+      "pcb_silk/__init__.py": [
+        73,
+        "aa94d83ac8e61ae4594148d8939773e1c71b99bf"
+      ],
+      "pcb_silk/anchors.py": [
+        4682,
+        "bf9add69ee0aa6ef2d34551f3ec2ddfc2c67ef09"
+      ],
+      "pcb_silk/assembly.py": [
+        6336,
+        "c92dccc976c8f593da06005f3efcf96420a8df48"
+      ],
+      "pcb_silk/beast.py": [
+        12002,
+        "7058231d8e77fc6c623b391bb0837ad54492492c"
+      ],
+      "pcb_silk/check_png.py": [
+        6443,
+        "a0916bda20cf4d57b55fae0486b83f0d7af3573a"
+      ],
+      "pcb_silk/engine.py": [
+        3097,
+        "2c1ca29c0a95ece47ee04d1c0eb8f55f4a65b0b1"
+      ],
+      "pcb_silk/generate.py": [
+        14135,
+        "8eb7b5714c8bdff012e88ce6a1ae8cb843c08ecf"
+      ],
+      "pcb_silk/geometry.py": [
+        5754,
+        "a16a7e0b596cbabd98490b83fcb1307f5e41c78b"
+      ],
+      "pcb_silk/gerber_board.py": [
+        8747,
+        "8f6d191d83a832425d4377f4b7c7de41274584ce"
+      ],
+      "pcb_silk/layout.py": [
+        3928,
+        "44fc3dbebc12befb3cb717c33139948658ff0d32"
+      ],
+      "pcb_silk/openvino_backend.py": [
+        3881,
+        "33d5c8c6b8cfcefcc389bf77c41d595af1af35e9"
+      ],
+      "pcb_silk/overrides.py": [
+        461,
+        "c52bac740ef0d0ed781742c4ffcd21401f9297c0"
+      ],
+      "pcb_silk/rknn_backend.py": [
+        2232,
+        "bb52632bc8fec2ade32b17d4b3f9a2a553ff63ed"
+      ],
+      "pcb_silk/tape.py": [
+        10148,
+        "ee7ec80ff336e8641974859960ece30fc33db20c"
+      ],
+      "prompts.json": [
+        1012,
+        "ff212ec03feb9850876e19dc829a279ff29af234"
+      ],
+      "requirements-rk.txt": [
+        147,
+        "006f5a8ff65dd4095689963367777d2c4e7010a5"
+      ],
+      "run_device.py": [
+        1184,
+        "54633da59cae8489bb9817ffe7b715de678ea401"
+      ],
+      "setup_models.py": [
+        5412,
+        "c63fe602b0bc096bfb740e7abac7ac1983311a60"
+      ]
+    },
+    "kind": "npu",
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "robot": {
+    "repo": "rk-robot-assistant",
+    "tasks": [],
+    "rev": "aec92398399d901d98c78142a57d97b594878a77",
+    "files": {
+      "packages/RK3576-Robot-4B.zip": [
+        3994142778,
+        "250f50e5287c5f9675d8b03bce77cc071db2391ee5029e6797a594ba11762fac"
+      ],
+      "packages/RK3588-Robot-4B.zip": [
+        5859993958,
+        "3a4188b8cb258571b1791ea4af786a411a422bd66e7a34844211510354ac79db"
+      ]
+    },
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_silk": {
+    "repo": "FLUX.2-klein-4B-EDA-Silkscreen",
+    "rev": "36e9c3e46a3178601fb3f9c41559fd2bca62927f",
+    "tasks": [],
+    "files": {
+      "README.md": [
+        9632,
+        "8a2039086637dfdf77a43ca071d2664cd14e2035"
+      ],
+      "examples/demo.json": [
+        1201,
+        "adee4cecc1a6140fd1581f56fb47354abd48612c"
+      ],
+      "models/layout.npz": [
+        1068,
+        "2c087866e06a175d75ccff63105bcb351a0a591dd34190ce5a57abd81e71c672"
+      ],
+      "pcb_silk/__init__.py": [
+        73,
+        "aa94d83ac8e61ae4594148d8939773e1c71b99bf"
+      ],
+      "pcb_silk/anchors.py": [
+        4682,
+        "bf9add69ee0aa6ef2d34551f3ec2ddfc2c67ef09"
+      ],
+      "pcb_silk/assembly.py": [
+        6336,
+        "c92dccc976c8f593da06005f3efcf96420a8df48"
+      ],
+      "pcb_silk/beast.py": [
+        12002,
+        "7058231d8e77fc6c623b391bb0837ad54492492c"
+      ],
+      "pcb_silk/check_png.py": [
+        6443,
+        "a0916bda20cf4d57b55fae0486b83f0d7af3573a"
+      ],
+      "pcb_silk/engine.py": [
+        3875,
+        "3c0327fd0d94da049cae4f0c75710cc5510d3206"
+      ],
+      "pcb_silk/generate.py": [
+        14430,
+        "8a27d1d48ebda02a2a695abdc2d8ad452a78fbfb"
+      ],
+      "pcb_silk/geometry.py": [
+        5754,
+        "a16a7e0b596cbabd98490b83fcb1307f5e41c78b"
+      ],
+      "pcb_silk/gerber_board.py": [
+        8747,
+        "8f6d191d83a832425d4377f4b7c7de41274584ce"
+      ],
+      "pcb_silk/layout.py": [
+        3928,
+        "44fc3dbebc12befb3cb717c33139948658ff0d32"
+      ],
+      "pcb_silk/openvino_backend.py": [
+        3881,
+        "33d5c8c6b8cfcefcc389bf77c41d595af1af35e9"
+      ],
+      "pcb_silk/overrides.py": [
+        461,
+        "c52bac740ef0d0ed781742c4ffcd21401f9297c0"
+      ],
+      "pcb_silk/rknn_backend.py": [
+        2119,
+        "936c9f138dc94e73c19bf70976bac7310e819134"
+      ],
+      "pcb_silk/rknn_c.py": [
+        2538,
+        "002c9a82a7b64e246c584e29a4a1a17f92343b1f"
+      ],
+      "pcb_silk/tape.py": [
+        10148,
+        "ee7ec80ff336e8641974859960ece30fc33db20c"
+      ],
+      "prompts.json": [
+        1012,
+        "ff212ec03feb9850876e19dc829a279ff29af234"
+      ],
+      "requirements-rk.txt": [
+        147,
+        "006f5a8ff65dd4095689963367777d2c4e7010a5"
+      ],
+      "run_device.py": [
+        2098,
+        "a80f0a9f75d54c4384ec3c7f308a6adebb454de2"
+      ],
+      "setup_models.py": [
+        5412,
+        "c63fe602b0bc096bfb740e7abac7ac1983311a60"
+      ]
+    },
+    "kind": "cpu_silk",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_symbol": {
+    "repo": "Qwen3-VL-4B-EDA-Symbol-ONNX",
+    "rev": "0fefc2d9c49404f5bd41e62355fc904f8ae86e84",
+    "tasks": [
+      "symbol"
+    ],
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "README.md": [
+        1351,
+        "18defe76b88d6872d7af60e2d751bdf39fe10727"
+      ],
+      "chat_template.json": [
+        5502,
+        "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+      ],
+      "config.json": [
+        1505,
+        "22be8bb79043d39840ca5e70d7a2dab80311602c"
+      ],
+      "generation_config.json": [
+        269,
+        "e116347d7ef42621c7a5957f82c015c38d939c1f"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "onnx/decoder_01.onnx_data": [
+        1787225600,
+        "1df7696b1b2cc0f0181e94bbfafc5bb2949dce0f6a0e8962a0796e9e0c792827"
+      ],
+      "onnx/decoder_02.onnx_data": [
+        1766947328,
+        "2bf0dcf6b452cb3c5ab2ffb02dc25ff94b841aec3e377a28da7e46180a90c1a0"
+      ],
+      "onnx/decoder_03.onnx_data": [
+        1764315136,
+        "2ae5822687a14579794b2fd6002464757c56ed6038de064de4bc112e3c87e2f2"
+      ],
+      "onnx/decoder_04.onnx_data": [
+        1766947328,
+        "df56663e15f4814ded39717dbf20eab5005ddd7fa863e60d40fad587fd10a8a1"
+      ],
+      "onnx/decoder_05.onnx_data": [
+        959500800,
+        "b28ca329af20d2818cbbfa0dad1d21de71bfb9c04ca09e4d393b76cc42c12da4"
+      ],
+      "onnx/decoder_model_merged.onnx": [
+        258707,
+        "8fddd9003a12896134ad7030826fc3bfbca686df8f8877608f0b0df327920908"
+      ],
+      "onnx/task_01.onnx_data": [
+        26214400,
+        "df40fbc606be85de53c1ca4cdfb8a84cc7df63d5875fac9e63edbe8fb845050c"
+      ],
+      "onnx/vision_encoder.onnx": [
+        103728,
+        "baff6d3690129654209d7df9850d51bc02d25dc81e48e618fb86fa7e79dc6f8e"
+      ],
+      "onnx/vision_encoder.onnx_data": [
+        831054848,
+        "65f08b31e3ca3e5156c2522982aa185ef877bac04b31a0cb06621b926c1711e2"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+      ],
+      "requirements.txt": [
+        114,
+        "27d7c2a0d757f19711e002b122bb2dd1180eecbd"
+      ],
+      "run_onnx.py": [
+        8799,
+        "a66c8b75f4f47e01bc6db97d66e6551aca77072a"
+      ],
+      "task.json": [
+        633,
+        "cb68a1b86db7092043d92c8bc37b3d9f97fb29de"
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421"
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012"
+      ],
+      "video_preprocessor_config.json": [
+        385,
+        "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    },
+    "kind": "vision",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_footprint": {
+    "repo": "Qwen3-VL-4B-EDA-Footprint-ONNX",
+    "rev": "85d413b107e968c21d8f452d96c86ce3752e9ba8",
+    "tasks": [
+      "direct",
+      "measured",
+      "scaled",
+      "scaled_measured"
+    ],
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "README.md": [
+        1485,
+        "0f77d9344cc2370d2c224bca673c4a77713cce70"
+      ],
+      "chat_template.json": [
+        5502,
+        "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+      ],
+      "config.json": [
+        1505,
+        "22be8bb79043d39840ca5e70d7a2dab80311602c"
+      ],
+      "generation_config.json": [
+        269,
+        "e116347d7ef42621c7a5957f82c015c38d939c1f"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "onnx/decoder_01.onnx_data": [
+        1787225600,
+        "1df7696b1b2cc0f0181e94bbfafc5bb2949dce0f6a0e8962a0796e9e0c792827"
+      ],
+      "onnx/decoder_02.onnx_data": [
+        1766947328,
+        "2bf0dcf6b452cb3c5ab2ffb02dc25ff94b841aec3e377a28da7e46180a90c1a0"
+      ],
+      "onnx/decoder_03.onnx_data": [
+        1764315136,
+        "2ae5822687a14579794b2fd6002464757c56ed6038de064de4bc112e3c87e2f2"
+      ],
+      "onnx/decoder_04.onnx_data": [
+        1766947328,
+        "df56663e15f4814ded39717dbf20eab5005ddd7fa863e60d40fad587fd10a8a1"
+      ],
+      "onnx/decoder_05.onnx_data": [
+        959500800,
+        "b28ca329af20d2818cbbfa0dad1d21de71bfb9c04ca09e4d393b76cc42c12da4"
+      ],
+      "onnx/decoder_model_merged.onnx": [
+        258713,
+        "fd0606f3115e40b0891506439acb4232019085bb7d03f79253b4819e013e1cb6"
+      ],
+      "onnx/task_01.onnx_data": [
+        26214400,
+        "9f5654ff87c313506d670874c44ed056d732ff6ea3ad27afac357abbd566009d"
+      ],
+      "onnx/vision_encoder.onnx": [
+        103728,
+        "baff6d3690129654209d7df9850d51bc02d25dc81e48e618fb86fa7e79dc6f8e"
+      ],
+      "onnx/vision_encoder.onnx_data": [
+        831054848,
+        "65f08b31e3ca3e5156c2522982aa185ef877bac04b31a0cb06621b926c1711e2"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+      ],
+      "requirements.txt": [
+        114,
+        "27d7c2a0d757f19711e002b122bb2dd1180eecbd"
+      ],
+      "run_onnx.py": [
+        8799,
+        "a66c8b75f4f47e01bc6db97d66e6551aca77072a"
+      ],
+      "task.json": [
+        1814,
+        "12df9384e212e5f33531b1cf904e0717574a62bd"
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421"
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012"
+      ],
+      "video_preprocessor_config.json": [
+        385,
+        "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    },
+    "kind": "vision",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_layout": {
+    "repo": "Qwen3-VL-8B-PCB-Layout-ONNX",
+    "rev": "2c0a1219c9645d50da1473bd3b4fc7c17fc1caf9",
+    "tasks": [
+      "style",
+      "route",
+      "layout",
+      "via",
+      "pair",
+      "layer"
+    ],
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "README.md": [
+        1492,
+        "d0707e0435e8cb82f2afd9552de3c478fcc9ebe1"
+      ],
+      "chat_template.json": [
+        5499,
+        "1081bacf1af7c7c6de4a585ce02cd0fd34e382da"
+      ],
+      "config.json": [
+        1474,
+        "0e2df614c5fe1ad2b6b540c8625bebf2d7ec43ca"
+      ],
+      "generation_config.json": [
+        269,
+        "e116347d7ef42621c7a5957f82c015c38d939c1f"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "onnx/decoder_01.onnx_data": [
+        1731224064,
+        "861c6389df12d9e049dd7f8177709fa8b71c5a481e271f870b627acf504a02ac"
+      ],
+      "onnx/decoder_02.onnx_data": [
+        1786849792,
+        "9cdb70cabd42c91185b1cc2b13bb79098b2702ad0b9b5127b5b8cf64e1a9aa0c"
+      ],
+      "onnx/decoder_03.onnx_data": [
+        1770088960,
+        "a0f3d62c65b4461bde94f6a5d4f4208863c8b0c8de4158dfd3c284f30d0e87db"
+      ],
+      "onnx/decoder_04.onnx_data": [
+        1744898048,
+        "4f7320b175d6536e3ffef269b261a981b00275a19f6c04a5fee8d7903f86ed66"
+      ],
+      "onnx/decoder_05.onnx_data": [
+        1728137728,
+        "bc8aa2533e3263f0f640749dbcda96a9e8b43162290b358a6dba806cfc98a913"
+      ],
+      "onnx/decoder_06.onnx_data": [
+        1744898048,
+        "0aaf654104bd0ca8f5f537dff6ad943b66e315b9148354916442eaa40f991a56"
+      ],
+      "onnx/decoder_07.onnx_data": [
+        1744898048,
+        "c5dec6be6e10d895eb7cd2240c9735d9e8d7decc2653459a557efee3e78fe083"
+      ],
+      "onnx/decoder_08.onnx_data": [
+        1728137728,
+        "f085454724a4a34bbcd95c45e9887b3d6b015adfba3a4ea85254bb9beeb70b3a"
+      ],
+      "onnx/decoder_09.onnx_data": [
+        838886400,
+        "be627e7270acc2f646be42f280eacd8a21cd6d9acd6b0c864356817d6919ba43"
+      ],
+      "onnx/decoder_10.onnx_data": [
+        1563451904,
+        "133d8583f9e284470573c53fc7966bf4b3377919538449cb7c875d6751ba0664"
+      ],
+      "onnx/decoder_model_merged.onnx": [
+        236826,
+        "da3be63f0208ef64286c27f1265d8bb93a2599a57b369cc4d69e1175e415c06d"
+      ],
+      "onnx/task_01.onnx_data": [
+        17039360,
+        "8a68940f036e06a89fe31cef3e474eba8d726fb4773630d4436af03769acc702"
+      ],
+      "onnx/vision_encoder.onnx": [
+        115895,
+        "36b5b5ac6923864b7b222bff3d0dfadf418ab2b71094fb7e9209d872e33e8b8e"
+      ],
+      "onnx/vision_encoder.onnx_data": [
+        1153236992,
+        "df4e40ae4e8d9b1902b7120dbac036a01ab33ff912068280e4627732c6ab3164"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+      ],
+      "requirements.txt": [
+        114,
+        "27d7c2a0d757f19711e002b122bb2dd1180eecbd"
+      ],
+      "run_onnx.py": [
+        8799,
+        "a66c8b75f4f47e01bc6db97d66e6551aca77072a"
+      ],
+      "task.json": [
+        1695,
+        "3c98c03e03b4e68a95ece723f69b26c69b242c7c"
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421"
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012"
+      ],
+      "video_preprocessor_config.json": [
+        385,
+        "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    },
+    "kind": "vision",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_component": {
+    "repo": "Qwen3-VL-4B-Component3D-ONNX",
+    "rev": "7e2ce66727bbb35caba7f27797e133f5aca017ad",
+    "tasks": [
+      "quad",
+      "dual",
+      "small"
+    ],
+    "files": {
+      "LICENSE-Qwen": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ],
+      "README.md": [
+        1445,
+        "01871bf9c63cbe4f178a3a765be805ec3f4f071b"
+      ],
+      "chat_template.json": [
+        5502,
+        "e49e75bdda104c8de941eb20e0b3765184fb27bc"
+      ],
+      "config.json": [
+        1505,
+        "22be8bb79043d39840ca5e70d7a2dab80311602c"
+      ],
+      "generation_config.json": [
+        269,
+        "e116347d7ef42621c7a5957f82c015c38d939c1f"
+      ],
+      "merges.txt": [
+        1671839,
+        "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      ],
+      "onnx/decoder_01.onnx_data": [
+        1787225600,
+        "1df7696b1b2cc0f0181e94bbfafc5bb2949dce0f6a0e8962a0796e9e0c792827"
+      ],
+      "onnx/decoder_02.onnx_data": [
+        1766947328,
+        "2bf0dcf6b452cb3c5ab2ffb02dc25ff94b841aec3e377a28da7e46180a90c1a0"
+      ],
+      "onnx/decoder_03.onnx_data": [
+        1764315136,
+        "2ae5822687a14579794b2fd6002464757c56ed6038de064de4bc112e3c87e2f2"
+      ],
+      "onnx/decoder_04.onnx_data": [
+        1766947328,
+        "df56663e15f4814ded39717dbf20eab5005ddd7fa863e60d40fad587fd10a8a1"
+      ],
+      "onnx/decoder_05.onnx_data": [
+        959500800,
+        "b28ca329af20d2818cbbfa0dad1d21de71bfb9c04ca09e4d393b76cc42c12da4"
+      ],
+      "onnx/decoder_model_merged.onnx": [
+        258711,
+        "87ef1c58dace064f98bb402427e27e4b394de3be436d66eb6bb7b29e592ce551"
+      ],
+      "onnx/task_01.onnx_data": [
+        26214400,
+        "5740a208c69597710e80373cb4a2854a75a428e4dc0f7f527c81215259295faa"
+      ],
+      "onnx/vision_encoder.onnx": [
+        103728,
+        "baff6d3690129654209d7df9850d51bc02d25dc81e48e618fb86fa7e79dc6f8e"
+      ],
+      "onnx/vision_encoder.onnx_data": [
+        831054848,
+        "65f08b31e3ca3e5156c2522982aa185ef877bac04b31a0cb06621b926c1711e2"
+      ],
+      "preprocessor_config.json": [
+        390,
+        "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+      ],
+      "requirements.txt": [
+        114,
+        "27d7c2a0d757f19711e002b122bb2dd1180eecbd"
+      ],
+      "run_onnx.py": [
+        8799,
+        "a66c8b75f4f47e01bc6db97d66e6551aca77072a"
+      ],
+      "task.json": [
+        2078,
+        "7a176b9a9eefefbc0f421d20e8f398d94bc35788"
+      ],
+      "tokenizer.json": [
+        7032403,
+        "c6cc1014128b19d1fc46b1d30a23e3b1d35db421"
+      ],
+      "tokenizer_config.json": [
+        10868,
+        "d3d3763207692c78780f4bf42d4dadf49a5c8012"
+      ],
+      "video_preprocessor_config.json": [
+        385,
+        "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+      ],
+      "vocab.json": [
+        2776833,
+        "4783fe10ac3adce15ac8f358ef5462739852c569"
+      ]
+    },
+    "kind": "vision",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_base": {
+    "repo": "bge-base-zh-v1.5-ONNX",
+    "rev": "2056f4335ff27f9672a76f6abc6b3f1fe543f43a",
+    "tasks": [],
+    "files": {
+      "README.md": [
+        1106,
+        "6924478e8716613af6fc9c598bf897b50942ce8d"
+      ],
+      "config.json": [
+        1162,
+        "daf45f67e8cd428ec9017b125be415622584be0a"
+      ],
+      "onnx/model.onnx": [
+        406901626,
+        "c092c8bdfad05551033bf0e57e581e2d0af9b8a92892817bf8d724893ae4439a"
+      ],
+      "tokenizer.json": [
+        439124,
+        "15df791881f91e7963c9e0d704de2f2037baa002"
+      ]
+    },
+    "kind": "embedding",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_large": {
+    "repo": "bge-large-zh-v1.5-ONNX",
+    "rev": "8c8fb33425b3807d025709366f28ef4f0037d6bc",
+    "tasks": [],
+    "files": {
+      "README.md": [
+        1118,
+        "3607e4016cadd49e3eb4e7fd4f7fcfdf4311fda5"
+      ],
+      "config.json": [
+        1163,
+        "4883cad46c5eaef78d5a639e4b045c3100075a23"
+      ],
+      "onnx/model_quantized.onnx": [
+        393742100,
+        "2a2aebd23848e6da286c3013f460f4364b013d09b5e0d7a36bc6be85ce51e41e"
+      ],
+      "tokenizer.json": [
+        439124,
+        "15df791881f91e7963c9e0d704de2f2037baa002"
+      ]
+    },
+    "kind": "embedding",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "cpu_e5": {
+    "repo": "multilingual-e5-small-ONNX",
+    "rev": "8a1ce278888dda612ef5539eb656e78288b86ab7",
+    "tasks": [],
+    "files": {
+      "README.md": [
+        1187,
+        "fcde151af61d8d6c5ef1614c4a40f1ddf5aeb0f7"
+      ],
+      "config.json": [
+        647,
+        "648667d8bd9e2a24728f6cb2e21dfdd75978ddb8"
+      ],
+      "onnx/model_quantized.onnx": [
+        406890516,
+        "d4a4ab04009bbd0d6c9cc3d2d99aff0ed9de5f7cfa20e8fca14377998ccbe767"
+      ],
+      "tokenizer.json": [
+        17082800,
+        "cd98e5698b201ba914efb8c18b6709fa8735ab71dcad8d2b431e52e8bf68d932"
+      ]
+    },
+    "kind": "embedding",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ]
+  },
+  "qwen_text": {
+    "repo": "Qwen3.5-4B-RKLLM",
+    "tasks": [],
+    "kind": "text",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ],
+    "device": "NPU",
+    "rev": "b1d742004e3c5f0b1d610e2cf76bd9f4333cf342",
+    "files": {
+      "LICENSE": [
+        11343,
+        "1d5180a42f1c3383ba7c7bd0a50f0837ef0168df"
+      ],
+      "README.md": [
+        3203,
+        "2d9a450d24f3b893467550a0bdefa69d544c6b2f"
+      ],
+      "conversion/calibration.json": [
+        2138,
+        "de52bef874842df578523750a627e6052da41817"
+      ],
+      "licenses/RKLLM.txt": [
+        3307,
+        "043956c9ce86dc4d265cd6db1ba6ebcbd52c9701"
+      ],
+      "release-manifest.json": [
+        1780,
+        "543e413c1d7599b95289deab97bd0b3de1c4ce38"
+      ],
+      "rk3576/model.rkllm": [
+        3546188996,
+        "6ce478b3ded95c42811e338134072f0459192631cb93bda458a616c9b6c9452f"
+      ],
+      "rk3588/model.rkllm": [
+        5525990652,
+        "d7a7a561dfbd2386b42e946586e1bfd8509c34e12e6904c634f424dbca8e6ab9"
+      ],
+      "rk_chat.py": [
+        2103,
+        "914dc8d248d181a772304fe89dbdef6062d76a23"
+      ],
+      "rkllm/generate.cpp": [
+        1878,
+        "23ecdf72df8ddd00a01962e0ed3158e7d1cec650"
+      ],
+      "rkllm/rkllm.h": [
+        26242,
+        "56e1c4bc14cf7f0ed4c32b31b215b0ea90ccb7f0"
+      ],
+      "runtime/libprompt.so": [
+        70640,
+        "7eff2f5363d93edceafdaf643651a526a50cb21d"
+      ],
+      "runtime/librkllmrt.so": [
+        5070800,
+        "44cb7e2b8b426601446eae183629c01a25d975bf0d64b587370b931c676d2aa1"
+      ],
+      "verify.py": [
+        815,
+        "f7ab8e4b8959ba173ca5e182a544ab842c4b4a2a"
+      ]
+    }
+  },
+  "cpu_onnx": {
+    "repo": "Qwen2.5-0.5B-Instruct-ONNX",
+    "kind": "onnx_text",
+    "device": "CPU",
+    "chips": [
+      "rk3566",
+      "rk3576",
+      "rk3588"
+    ],
+    "tasks": [],
+    "rev": "9b28e5a16a4915c7d337fdd6de4c610dd3829ffb",
+    "files": {
+      "LICENSE": [
+        11343,
+        "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+      ],
+      "README.md": [
+        1094,
+        "cd78ff4f036d56d83ee6cb1db09148a725812a5b"
+      ],
+      "config.json": [
+        1542,
+        "b154174af1491ec62d6bf0b1d2bb5dfdfe8719c4"
+      ],
+      "generation_config.json": [
+        256,
+        "20edd146f116fbdd59a2a44328c9d240b3979b79"
+      ],
+      "onnx/model_fp16.onnx": [
+        1299877063,
+        "f02d3c9273cf958f076818e3ecdd13bbacdc0e4aad7370744eb34bf4b5140d85"
+      ],
+      "tokenizer.json": [
+        11421896,
+        "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa"
+      ]
+    }
+  },
+  "qwen_eda_s": {
+    "repo": "Qwen3.5-2B-EasyEDA-RKNN-RKLLM",
+    "rev": "63aaa05b201cd46a26799b80646fd1d198b4e547",
+    "tasks": [
+      "symbol",
+      "footprint",
+      "callouts",
+      "dual",
+      "small",
+      "quad",
+      "layout",
+      "route",
+      "via",
+      "pair",
+      "layer",
+      "style"
+    ],
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "qwen_vl",
+    "family": "easyeda",
+    "compatibleRevs": [
+      "8d0753607ec4a8c47558fced43a6723d30d16490"
+    ],
+    "files": {
+      "LICENSE": [
+        11544,
+        "f938136e3adacfd92be087f6e113b5d6d97f678f"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        5063,
+        "b65ead0a62fae075cfae5740aafca1d5abefb6ac"
+      ],
+      "prompts.json": [
+        4105,
+        "031a1b2a45143e6b552492accb9f1cb2d364b669"
+      ],
+      "rk.json": [
+        592,
+        "f8567b1c1a9445a2bd1641664a9b41d1c6916441"
+      ],
+      "rk3576/model.rkllm": [
+        2041041148,
+        "a9ea896ac68c3b7990e64a763afc8dbd417228aaf1ae3bbc8ce8ed703a5d31f1"
+      ],
+      "rk3576/vision.rknn": [
+        712412219,
+        "3d3380a278d4291cf72f97deaeb02fde666c3edf9070db5f220a3a3b489778f1"
+      ],
+      "rk3588/model.rkllm": [
+        1989083820,
+        "c87f56540518cffa5c155c0cb151d2f97d392d5ee9518cc9460e6ad881f02ab0"
+      ],
+      "rk3588/vision.rknn": [
+        696376955,
+        "024181af3a9d620dabed617c2accfad8be78501fe35e90f91b419d539d7a26b7"
+      ],
+      "rk_bridge.cpp": [
+        5843,
+        "e5500c98c3ce36940016b06a39e55a5527650be5"
+      ],
+      "rk_bridge.so": [
+        67816,
+        "0e60050eca1b8821c4797794358922c935d15a85"
+      ],
+      "run_rk.py": [
+        2639,
+        "1c71ffa715b917a4bcd3e081c0b2ec5d4ecda585"
+      ],
+      "runtime/librkllmrt.so": [
+        5070800,
+        "44cb7e2b8b426601446eae183629c01a25d975bf0d64b587370b931c676d2aa1"
+      ],
+      "runtime/librknnrt.so": [
+        7726232,
+        "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8"
+      ],
+      "training.json": [
+        668,
+        "da573799952c47d60bcca777f029a8a02d3dedff"
+      ]
+    }
+  },
+  "qwen_eda_m": {
+    "repo": "Qwen3.5-4B-EasyEDA-RKNN-RKLLM",
+    "rev": "141535a53021ebe6cd2020a588e9c779f154538a",
+    "tasks": [
+      "symbol",
+      "footprint",
+      "callouts",
+      "dual",
+      "small",
+      "quad",
+      "layout",
+      "route",
+      "via",
+      "pair",
+      "layer",
+      "style"
+    ],
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "qwen_vl",
+    "family": "easyeda",
+    "compatibleRevs": [
+      "1fca0eabc9cc136419840bbe8b18d2bd109d0e9a"
+    ],
+    "files": {
+      "LICENSE": [
+        11544,
+        "f938136e3adacfd92be087f6e113b5d6d97f678f"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        5092,
+        "2e398a6ba369b6558c0725a51e72c475f59df035"
+      ],
+      "prompts.json": [
+        4105,
+        "031a1b2a45143e6b552492accb9f1cb2d364b669"
+      ],
+      "rk.json": [
+        592,
+        "d410f5c30b55f3468bf67442a13f336b93815021"
+      ],
+      "rk3576/model.rkllm": [
+        3546188996,
+        "216a698504e33f80f7439a4ccea5592ac5eaaa626ace4ffe9e5c25fc0d243e40"
+      ],
+      "rk3576/vision.rknn": [
+        716608571,
+        "544704a853f5cad817e9543e7c2d4b61e9db294c2ddc66947570bb4c4b965aed"
+      ],
+      "rk3588/model.rkllm": [
+        3425437116,
+        "3c1faccfcc086b7e925dad3e2071a4c4741b8a14da3d417666154846a7b11557"
+      ],
+      "rk3588/vision.rknn": [
+        700573307,
+        "e453686a9f7882f37d769716fb0b897b9becf0addf043a7a4f8f05865ec948c5"
+      ],
+      "rk_bridge.cpp": [
+        5843,
+        "e5500c98c3ce36940016b06a39e55a5527650be5"
+      ],
+      "rk_bridge.so": [
+        67816,
+        "0e60050eca1b8821c4797794358922c935d15a85"
+      ],
+      "run_rk.py": [
+        2639,
+        "1c71ffa715b917a4bcd3e081c0b2ec5d4ecda585"
+      ],
+      "runtime/librkllmrt.so": [
+        5070800,
+        "44cb7e2b8b426601446eae183629c01a25d975bf0d64b587370b931c676d2aa1"
+      ],
+      "runtime/librknnrt.so": [
+        7726232,
+        "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8"
+      ],
+      "training.json": [
+        668,
+        "15711de644114bbad7cb37c462d2317ebbab76a8"
+      ]
+    }
+  },
+  "qwen_vl_s": {
+    "repo": "Qwen3.5-2B-RKNN-RKLLM",
+    "rev": "040d1745ac7cb89d54848b0f78195d42b44fc074",
+    "tasks": [],
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "qwen_vl",
+    "files": {
+      "LICENSE": [
+        11544,
+        "f938136e3adacfd92be087f6e113b5d6d97f678f"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        1542,
+        "df7a24dce5ce2433a1d22d0a56435f11e3d723b6"
+      ],
+      "rk.json": [
+        606,
+        "bae24d2fc2624cb4a363c1b85426a599c79c85fc"
+      ],
+      "rk3576/model.rkllm": [
+        2281397916,
+        "c7e6bfe5db5d874c6f5f4ee4e51e6a94b2d00b6c67b3ed7990ffbc5666230aef"
+      ],
+      "rk3576/vision.rknn": [
+        712412219,
+        "3d3380a278d4291cf72f97deaeb02fde666c3edf9070db5f220a3a3b489778f1"
+      ],
+      "rk3588/model.rkllm": [
+        1989083820,
+        "8963754bce99daa6997e1ed6f1bdb376f88bd710c94ddcfad231b3438ac3a7de"
+      ],
+      "rk3588/vision.rknn": [
+        696376955,
+        "024181af3a9d620dabed617c2accfad8be78501fe35e90f91b419d539d7a26b7"
+      ],
+      "rk_bridge.cpp": [
+        5796,
+        "fb399802c348762b414983e7dcc098b4f7ac0f0d"
+      ],
+      "rk_bridge.so": [
+        67816,
+        "0e60050eca1b8821c4797794358922c935d15a85"
+      ],
+      "run_rk.py": [
+        3876,
+        "95ada138958f79ffc91aba3de65efa1e2a442f16"
+      ],
+      "runtime/librkllmrt.so": [
+        5070800,
+        "44cb7e2b8b426601446eae183629c01a25d975bf0d64b587370b931c676d2aa1"
+      ],
+      "runtime/librknnrt.so": [
+        7726232,
+        "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8"
+      ]
+    }
+  },
+  "qwen_vl_m": {
+    "repo": "Qwen3.5-4B-RKNN-RKLLM",
+    "rev": "a4748cf25093dda27c00690df95c16298cf41dd7",
+    "tasks": [],
+    "device": "NPU",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ],
+    "kind": "qwen_vl",
+    "files": {
+      "LICENSE": [
+        11544,
+        "f938136e3adacfd92be087f6e113b5d6d97f678f"
+      ],
+      "LICENSE.rockchip": [
+        3310,
+        "347d9ab7c4bda00bacc86e9ad91f03d59a290275"
+      ],
+      "README.md": [
+        1542,
+        "a305b2f11015ba764090e63eb525de4dc9fbccda"
+      ],
+      "rk.json": [
+        576,
+        "37a1511b7a6490cee55b99e1ab8f1d685834e27d"
+      ],
+      "rk3576/model.rkllm": [
+        3546188996,
+        "fb1249ed7575cdd37bc973857770b878f90d3729d910af77afe715ec0fc9f296"
+      ],
+      "rk3576/vision.rknn": [
+        716608571,
+        "544704a853f5cad817e9543e7c2d4b61e9db294c2ddc66947570bb4c4b965aed"
+      ],
+      "rk3588/model.rkllm": [
+        3425437116,
+        "a2f28e3c0a93fb32c18ae44d7599441751f8d6953d13589218d4e4b2f3914305"
+      ],
+      "rk3588/vision.rknn": [
+        700573307,
+        "e453686a9f7882f37d769716fb0b897b9becf0addf043a7a4f8f05865ec948c5"
+      ],
+      "rk_bridge.cpp": [
+        5796,
+        "fb399802c348762b414983e7dcc098b4f7ac0f0d"
+      ],
+      "rk_bridge.so": [
+        67816,
+        "0e60050eca1b8821c4797794358922c935d15a85"
+      ],
+      "run_rk.py": [
+        3876,
+        "95ada138958f79ffc91aba3de65efa1e2a442f16"
+      ],
+      "runtime/librkllmrt.so": [
+        5070800,
+        "44cb7e2b8b426601446eae183629c01a25d975bf0d64b587370b931c676d2aa1"
+      ],
+      "runtime/librknnrt.so": [
+        7726232,
+        "d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8"
+      ]
+    }
+  },
+  "flux": {
+    "repo": "FLUX.2-klein-4B-EDA-Silkscreen-RKNN-RKLLM",
+    "rev": "9e74c40e25d84ef3c8571271cf042a90f1d96f4b",
+    "device": "CPU",
+    "kind": "sd",
+    "chips": [
+      "rk3576",
+      "rk3588"
+    ],
+    "tasks": [],
+    "files": {
+      "README.md": [
+        5431,
+        "ee84e79b89b8557aff1ea6bc9814c3e17a75bc3e"
+      ],
+      "examples/demo.json": [
+        1201,
+        "adee4cecc1a6140fd1581f56fb47354abd48612c"
+      ],
+      "models/layout.npz": [
+        1068,
+        "2c087866e06a175d75ccff63105bcb351a0a591dd34190ce5a57abd81e71c672"
+      ],
+      "models/rockchip/rk3576/layout.rknn": [
+        50360,
+        "ec0e9914f1823764b298dfaa1fcadf9d9b04ecd8"
+      ],
+      "models/rockchip/rk3588/layout.rknn": [
+        38840,
+        "da035d3bf06e8600023e9063c74dc27434ae9a57"
+      ],
+      "models/rockchip/validation.json": [
+        2996,
+        "b2fc0948fe7e4585c7ee95a08f0698797cc221f5"
+      ],
+      "pcb_silk/__init__.py": [
+        73,
+        "aa94d83ac8e61ae4594148d8939773e1c71b99bf"
+      ],
+      "pcb_silk/anchors.py": [
+        4682,
+        "bf9add69ee0aa6ef2d34551f3ec2ddfc2c67ef09"
+      ],
+      "pcb_silk/assembly.py": [
+        6336,
+        "c92dccc976c8f593da06005f3efcf96420a8df48"
+      ],
+      "pcb_silk/beast.py": [
+        12002,
+        "7058231d8e77fc6c623b391bb0837ad54492492c"
+      ],
+      "pcb_silk/check_png.py": [
+        6443,
+        "a0916bda20cf4d57b55fae0486b83f0d7af3573a"
+      ],
+      "pcb_silk/engine.py": [
+        3875,
+        "3c0327fd0d94da049cae4f0c75710cc5510d3206"
+      ],
+      "pcb_silk/generate.py": [
+        14430,
+        "8a27d1d48ebda02a2a695abdc2d8ad452a78fbfb"
+      ],
+      "pcb_silk/geometry.py": [
+        5754,
+        "a16a7e0b596cbabd98490b83fcb1307f5e41c78b"
+      ],
+      "pcb_silk/gerber_board.py": [
+        8747,
+        "8f6d191d83a832425d4377f4b7c7de41274584ce"
+      ],
+      "pcb_silk/layout.py": [
+        3928,
+        "44fc3dbebc12befb3cb717c33139948658ff0d32"
+      ],
+      "pcb_silk/openvino_backend.py": [
+        3881,
+        "33d5c8c6b8cfcefcc389bf77c41d595af1af35e9"
+      ],
+      "pcb_silk/overrides.py": [
+        461,
+        "c52bac740ef0d0ed781742c4ffcd21401f9297c0"
+      ],
+      "pcb_silk/rknn_backend.py": [
+        2119,
+        "936c9f138dc94e73c19bf70976bac7310e819134"
+      ],
+      "pcb_silk/tape.py": [
+        10148,
+        "ee7ec80ff336e8641974859960ece30fc33db20c"
+      ],
+      "prompts.json": [
+        1012,
+        "ff212ec03feb9850876e19dc829a279ff29af234"
+      ],
+      "requirements-rk.txt": [
+        147,
+        "006f5a8ff65dd4095689963367777d2c4e7010a5"
+      ],
+      "run_device.py": [
+        2429,
+        "d24202d2fcd621bcb449b6c87cbd4649190d811b"
+      ],
+      "setup_models.py": [
+        5412,
+        "c63fe602b0bc096bfb740e7abac7ac1983311a60"
+      ],
+      "pcb_silk/rknn_c.py": [
+        2538,
+        "002c9a82a7b64e246c584e29a4a1a17f92343b1f"
+      ],
+      "models/Qwen3-4B-Q4_K_M.gguf": [
+        2497280256,
+        "7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5"
+      ],
+      "models/flux-2-klein-4b-Q4_K_M.gguf": [
+        2604311104,
+        "0b25d143c8469b342bc5af3bce92b783bf6b0636d285f7b2f75e38af63af9a15"
+      ],
+      "models/flux2-vae.safetensors": [
+        168120878,
+        "ca70d2202afe6415bdbcb8793ba8cd99fd159cfe6192381504d6c4d3036e0f04"
+      ],
+      "runtime/sd-cli": [
+        49144424,
+        "5f5aca688d66f044b6fb862cc90d28bb241a225dc12749749bd25c0aadd58aa0"
+      ],
+      "runtime/profile.txt": [
+        3,
+        "82a9fa8509a10d9be003f2a1d197786bbbc54718"
+      ],
+      "runtime/linux-arm64-py311.zip": [
+        61088206,
+        "a888f323eb823850835f5913adc73d4fb8d1fe9571afdd205d31847533439f36"
+      ],
+      "licenses/FLUX.txt": [
+        9584,
+        "0afa7632c1a195ea6627a3c53e6ebf18d1be3aa5"
+      ],
+      "licenses/Qwen.txt": [
+        11544,
+        "6f9739bb281a3d2ade8fb5f6dd6dde597a739c80"
+      ],
+      "licenses/Apache-2.0.txt": [
+        11358,
+        "d645695673349e3947e8e5ae42332d0ac3164cd7"
+      ]
+    }
+  }
+}

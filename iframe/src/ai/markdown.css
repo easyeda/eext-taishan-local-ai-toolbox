@@ -1,0 +1,15 @@
+.md,#answer.md,#talkLog .md p,#readerHistory .md,#sourceExcerpt.md,#chat-log .message.md,#transcript .md{white-space:normal;overflow-wrap:anywhere;line-height:1.7;min-width:0}
+.md :is(h1,h2,h3,h4,h5,h6){font-size:1.08em;line-height:1.5;color:inherit;margin:1em 0 .4em;font-weight:650}
+.md h1{font-size:1.32em}.md h2{font-size:1.18em}.md p,.md ul,.md ol,.md blockquote{margin:.55em 0}
+.md>:first-child{margin-top:0}.md>:last-child{margin-bottom:0}.md li>p{margin:0}.md ul,.md ol{padding-left:1.6em}
+.md blockquote{border-left:3px solid #689af1;padding:6px 14px;background:#f3f7ff;color:#425c80}
+.md table{display:block;overflow:auto;max-width:100%;border-collapse:collapse;margin:.7em 0;font-size:.95em}
+.md th,.md td{border:1px solid #dbe6f3;text-align:left;padding:6px 14px;white-space:normal;min-width:6.5em;overflow-wrap:normal;word-break:normal}
+.md th{background:#eaf2ff;color:#163e75}.md tr:nth-child(even){background:#f7faff}
+.md :not(pre)>code{background:#eaf3f1;color:#075b54;border-radius:4px;padding:2px 5px}
+.md pre{position:relative;white-space:pre;overflow:auto;color:#e6f4f2;background:#17323a;border-radius:9px;padding:14px;max-width:100%;line-height:1.6}
+.md code{font: .92em/1.65 Consolas,monospace}.md .mdCopy{float:right;margin:0 0 4px 12px;font:12px/1.5 system-ui;color:#d3eae7;background:#284852;border:1px solid #45666c;border-radius:6px;padding:3px 7px;cursor:pointer}
+.md a{color:#1d4ed8;text-decoration:underline}.md hr{border:0;border-top:1px solid #dbe6f3}
+.mdPreview{background:white;overflow:auto;flex:1;min-height:0;padding:14px;border:1px solid #dbe6f3;border-radius:10px}
+#talkLog .bubbleBody{font-size:15px;margin:6px 0;line-height:1.75;overflow-wrap:anywhere}
+#talkLog .mine .bubbleBody{white-space:pre-wrap}#talkLog .writing .bubbleBody>:last-child:after{content:"";display:inline-block;width:3px;height:1em;margin-left:3px;background:#2563eb;vertical-align:middle}

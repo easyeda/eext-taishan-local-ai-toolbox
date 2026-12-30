@@ -1,0 +1,43 @@
+{
+	"name": "taishan-local-ai",
+	"type": "module",
+	"version": "1.12.2",
+	"engines": {
+		"node": ">=22.18.0"
+	},
+	"scripts": {
+		"build:exe": "node tools/python.mjs tools/exe.py",
+		"build:deb": "node tools/python.mjs tools/deb.py",
+		"build:source": "node tools/python.mjs tools/source_archive.py",
+		"panels": "node tools/python.mjs tools/prepare_panels.py",
+		"precompile": "npm run panels",
+		"compile": "rimraf ./dist/ && node ./config/esbuild.prod.ts",
+		"build": "npm run compile && npm run packaged && npm run build:source",
+		"packaged": "node ./build/packaged.ts",
+		"postpackaged": "node tools/python.mjs tools/verify_package.py",
+		"build:dev": "node ./build/build.ts",
+		"dev:repack": "node ./build/dev-repack.ts",
+		"predebug": "npm run panels",
+		"debug": "node ./build/dev.ts",
+		"typecheck": "tsc --noEmit --incremental false",
+		"lint": "eslint src tools/python.mjs tools/verify_entry.mjs && npm run typecheck",
+		"release": "npm run build && node tools/python.mjs tools/release.py",
+		"update:check": "node ./build/update.ts check"
+	},
+	"devDependencies": {
+		"@antfu/eslint-config": "^5.4.1",
+		"@jlceda/pro-api-types": "^0.4.33",
+		"@types/fs-extra": "^11.0.4",
+		"@types/ws": "^8.5.13",
+		"esbuild": "^0.24.2",
+		"eslint": "^9.37.0",
+		"fs-extra": "^11.3.0",
+		"ignore": "^7.0.3",
+		"jszip": "^3.10.1",
+		"rimraf": "^6.0.1",
+		"typescript": "^5.7.3",
+		"ws": "^8.18.0"
+	},
+	"private": true,
+	"description": "SSH 设备监测、RK 模型部署与本地推理"
+}

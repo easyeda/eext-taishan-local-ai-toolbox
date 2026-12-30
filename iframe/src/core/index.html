@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰山派 · 本地 AI 增强</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header hidden>
+  <nav aria-label="控制台导航">
+    <button data-tab="overview">设备概览</button>
+    <button data-tab="models">模型管理</button>
+    <button data-tab="suite">AI 增强</button>
+    <button data-tab="tasks">任务栏<span class="taskBadge" hidden></span></button>
+  </nav>
+  <div class="row connectionActions">
+    <button type="button" id="connectionSettings" title="连接设置" aria-label="连接设置">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none">
+        <path d="M10 2h4l.6 2.6 2.5 1.5 2.6-.8 2 3.4-2 1.9v2.8l2 1.9-2 3.4-2.6-.8-2.5 1.5L14 22h-4l-.6-2.6-2.5-1.5-2.6.8-2-3.4 2-1.9v-2.8l-2-1.9 2-3.4 2.6.8 2.5-1.5Z"/>
+        <circle cx="12" cy="12" r="3.6"/>
+      </svg>
+      <span>设置</span>
+    </button>
+    <button id="exit">断开</button>
+  </div>
+</header>
+<main>
+<section id="login" hidden>
+  <form id="connect" autocomplete="off">
+    <div class="row">
+      <h2 id="connectTitle">连接开发板</h2>
+      <button type="button" class="plain" id="demo">预览仪表盘</button>
+      <button type="button" class="plain" id="cancelSettings" hidden>取消</button>
+    </div>
+    <div class="modes"><button type="button" id="sshTab">SSH</button><button type="button" id="wsTab">WSS 加密直连</button></div>
+    <div id="wsFields" hidden>
+      <div class="connectorDownload">
+        <svg class="packageIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5V13"/></svg>
+        <div><b>泰山派连接端</b><small>v__BRIDGE_VERSION__ · ARM64 · __DEB_SIZE__</small></div>
+        <button type="button" id="downloadDeb" class="primary" title="__DEB_NAME__">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 DEB
+        </button>
+      </div>
+      <p id="debFeedback" class="downloadFeedback" role="status" hidden></p>
+      <p>在板端 ~/.config/tsp-eda/ 放置受信任的 tls.crt 和私钥 tls.key。将 DEB 复制到泰山派后运行</p>
+      <pre>sudo apt install ./__DEB_NAME__
+chmod 600 ~/.config/tsp-eda/tls.key
+tsp-eda</pre>
+      <label>连接信息<input id="wsInfo" type="password" required placeholder="粘贴 tsp-eda 输出的完整 wss:// 连接信息" autocomplete="new-password"></label>
+      <p>保持终端开启。电脑须信任证书，地址须与证书匹配。无证书可用 SSH。</p>
+    </div>
+    <div id="sshFields">
+      <div class="connectorDownload">
+        <svg class="packageIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-4 0h8M6 7l3 3-3 3m6 0h5"/></svg>
+        <div><b>Windows SSH 助手</b><small>v__BRIDGE_VERSION__ · x64 · __EXE_SIZE__</small></div>
+        <button type="button" id="downloadExe" class="primary" title="__EXE_NAME__">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 EXE
+        </button>
+      </div>
+      <p id="exeFeedback" class="downloadFeedback" role="status" hidden></p>
+      <label>本机配对码<input id="code" placeholder="运行助手，输入窗口中的 16 位配对码" type="password" required maxlength="16" autocomplete="new-password"></label>
+      <div class="address">
+        <label>主机地址<input id="host" placeholder="例如 192.168.1.100" required></label>
+        <label>端口<input id="port" type="number" value="22" min="1" max="65535" required></label>
+      </div>
+      <label>用户名<input id="user" placeholder="开发板 Linux 用户名" required></label>
+      <div class="modes"><button type="button" data-mode="password">密码</button><button type="button" data-mode="key">SSH 私钥</button><button type="button" data-mode="agent">SSH Agent</button></div>
+      <label id="pw">登录密码<input type="password" id="password" placeholder="输入 SSH 密码" autocomplete="new-password"></label>
+      <div id="keys" hidden>
+        <input aria-label="私钥文件" id="privateKey" type="file">
+        <input aria-label="私钥口令" id="phrase" type="password" placeholder="私钥口令（可选）" autocomplete="new-password">
+      </div>
+      <p id="agent" hidden>使用本机 SSH Agent 中已加载的密钥。</p>
+    </div>
+    <div class="rememberBox">
+      <div class="row rememberRow">
+        <label for="remember">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>
+          记住连接
+        </label>
+        <button type="button" class="plain" id="forget" hidden>忘记连接</button>
+        <input type="checkbox" id="remember" role="switch" aria-describedby="rememberHint rememberNote" autocomplete="off">
+      </div>
+      <p id="rememberHint"></p>
+      <p id="rememberNote" role="status" hidden></p>
+      <button type="button" id="loadLegacy" class="plain" hidden>载入旧配置</button>
+    </div>
+    <div id="error" role="alert"></div>
+    <button class="primary" id="submit">连接开发板 &nbsp; →</button>
+  </form>
+</section>
+<div hidden id="console">
+  <div id="notice" role="status" hidden></div>
+  <section id="overview">
+    <div class="row title"><h2>设备概览</h2><span id="link" role="status">未连接</span></div>
+    <div id="connecting" role="status" hidden>
+      <strong>正在自动连接开发板</strong>
+      <progress id="connectWait" aria-label="已等待时间" value="0" max="15000"></progress>
+      <p><span id="connectSeconds">15</span> 秒后若未连上，将返回配置页。</p>
+      <p>可点击右上角的「设置」修改连接。</p>
+    </div>
+    <div id="cards"></div>
+    <article id="network">
+      <div class="netIdentity">
+        <div class="netTitle"><h3>网络状态</h3><span id="netState"></span></div>
+        <div class="netPort"><b id="netName"></b><span id="netSpeed"></span></div>
+        <span id="netAddress"></span>
+      </div>
+      <div class="traffic" id="rx">
+        <div><b>接收</b><strong>—</strong><small></small></div><div class="spark" aria-hidden="true"></div>
+      </div>
+      <div class="traffic" id="tx">
+        <div><b>发送</b><strong>—</strong><small></small></div><div class="spark" aria-hidden="true"></div>
+      </div>
+    </article>
+    <div class="split">
+      <article id="processors">
+        <h3>CPU 核心负载</h3><div id="cores"></div>
+        <h3>NPU 运行状态</h3><div id="npu"></div>
+      </article>
+      <article id="deviceDetails"><h3>设备信息</h3><div id="info"></div></article>
+    </div>
+  </section>
+  <section id="models" hidden>
+    <div class="row title"><h2>模型管理</h2><span id="platform"></span></div>
+    <p>仅显示当前存储位置已安装的模型。新增模型请进入「AI 增强」，打开对应功能的「模型依赖」。</p>
+    <details id="prefs" hidden>
+      <summary>存储与仓库源　<small id="current"></small></summary>
+      <label>下载位置 · 自动创建 taishan-ai 子目录<input id="base" placeholder="/mnt/ssd"></label>
+      <p>选择已挂载且可写的目录。切换后显示新位置的模型，原文件保持不动。</p>
+      <label>当前仓库源</label>
+      <div class="row"><select id="source" aria-label="当前仓库源"></select><button id="deleteSource">移除源</button></div>
+      <div class="row"><input id="newSource" placeholder="https://你的镜像域名"><button id="addSource">添加源</button></div>
+      <p>兼容 Hugging Face 的 HTTPS 镜像，需支持按提交版本下载 JasonYANG170 的仓库文件。</p>
+      <button id="savePrefs" class="primary">保存设置</button>
+    </details>
+    <article id="modelApi" aria-labelledby="apiTitle">
+      <div class="row apiHead">
+        <h3 id="apiTitle">OpenAI 兼容 API</h3>
+        <span id="apiStatus" class="badge" role="status">已关闭</span>
+        <label>启用 API <input type="checkbox" role="switch" id="apiToggle" disabled></label>
+      </div>
+      <p id="apiHint"></p>
+      <div id="apiConfig" hidden>
+        <div class="apiOptions">
+          <label>板端端口 <input id="apiPort" type="number" min="1024" max="65535" value="8000" required></label>
+          <label><input id="apiLan" type="checkbox">允许局域网访问</label>
+          <label>HTTPS <input id="apiHttps" type="checkbox" role="switch" aria-describedby="apiWarning" checked disabled></label>
+          <span id="apiCount"></span>
+          <button id="apiApply" class="primary" hidden>应用更改</button>
+        </div>
+        <p id="apiWarning" role="status" hidden></p>
+        <div id="apiChoices" role="group" aria-label="允许访问的模型"></div>
+        <p id="apiEmpty" hidden>暂无可用模型，请先在「AI 增强」的「模型依赖」中安装兼容模型。</p>
+        <div id="apiAccess" hidden>
+          <div>
+            <label for="apiBase">Base URL</label>
+            <div class="row"><input id="apiBase" readonly><button id="apiCopyBase">复制地址</button></div>
+          </div>
+          <div>
+            <label for="apiToken">API Key</label>
+            <div class="row">
+              <input id="apiToken" readonly autocomplete="off" spellcheck="false">
+              <button id="apiReveal" aria-controls="apiToken">显示</button>
+              <button id="apiCopyToken">复制密钥</button>
+            </div>
+          </div>
+          <div>
+            <label for="apiModelId">模型 ID</label>
+            <div class="row"><select id="apiModelId"></select><button id="apiCopyId">复制 ID</button></div>
+          </div>
+          <small id="apiEndpoint"></small>
+        </div>
+      </div>
+      <p id="apiFeedback" role="status" hidden></p>
+    </article>
+    <h3 id="installedCount"></h3>
+    <div id="list"></div>
+    <article id="none" hidden><p>当前目录还没有已安装的模型。</p><button data-tab="suite">前往 AI 增强</button></article>
+  </section>
+  <!--SUITE-->
+  <section id="tasks" hidden aria-labelledby="tasksTitle">
+    <div class="row title">
+      <h2 id="tasksTitle">任务栏</h2>
+      <div class="taskActions">
+        <button id="taskResume" hidden>返回工作台</button>
+        <button id="taskRefresh">刷新</button>
+      </div>
+    </div>
+    <article class="taskGroup">
+      <div class="taskHeading"><h3>进行中</h3><span id="taskSummary" role="status">暂无任务</span></div>
+      <div id="taskList"></div>
+      <div id="tasksEmpty">
+        <strong>当前没有正在运行的任务</strong>
+        <p>这里会显示 AI 增强各功能、模型管理、单模型推理和 API 的任务。</p>
+        <button data-tab="suite">打开 AI 增强</button>
+      </div>
+    </article>
+    <article class="taskGroup" id="taskHistory" hidden>
+      <div class="taskHeading"><h3>最近任务</h3><button id="taskClear" class="plain">清空记录</button></div>
+      <div id="recentTasks"></div>
+    </article>
+    <template id="taskRow">
+      <div class="taskRow">
+        <div class="taskHead">
+          <span class="tile"></span>
+          <div class="taskIdentity">
+            <div><strong class="taskTitle"></strong><span class="jobSource"></span></div>
+            <div class="taskDetail"></div>
+          </div>
+          <time class="taskTime" title="已用时间"></time>
+          <button type="button" class="taskCancel">结束任务</button>
+        </div>
+        <div class="taskPhase"><span></span><strong></strong></div>
+        <progress max="100" aria-label="任务进度"></progress>
+        <div class="taskError" role="alert" hidden></div>
+      </div>
+    </template>
+  </section>
+  <section id="ai" hidden>
+    <div class="row title"><h2 id="inferenceTitle">单模型推理</h2><div><button data-tab="suite">返回 AI 增强</button> <button id="inferenceDeps">模型依赖</button></div></div>
+    <div class="split">
+      <article><label>板端模型<select id="model"></select></label>
+        <p id="usage"></p>
+        <label id="options">任务类型<select id="task"></select></label>
+        <p id="taskHelp" hidden></p>
+        <label id="robot" hidden><span id="textLabel">文字指令</span><textarea id="prompt" rows="2" maxlength="512" placeholder="输入问题或指令"></textarea></label>
+        <label id="boardLabel" hidden>板图 JSON<input type="file" accept=".json" id="board"></label>
+        <label id="upload"><span id="imgLabel">输入图片</span>
+          <input type="file" id="image" accept="image/png,image/jpeg"><img id="preview" hidden alt="输入预览">
+        </label>
+        <button id="run" class="primary">运行推理</button>
+      </article>
+      <article id="output"><div class="row"><h3>推理结果</h3><button hidden id="save">保存结果</button></div>
+        <small hidden id="resultInfo"></small><p id="outputNotice" role="status" hidden></p><div id="empty">运行后在这里查看结果</div>
+        <img id="silk" hidden alt="透明丝印图"><pre></pre>
+        <p>模型输出仅供参考，请按数据手册或原图复核。</p>
+      </article>
+    </div>
+  </section>
+</div>
+</main>
+<dialog><h3></h3><p></p><div class="row"><button id="no">取消</button><button id="yes" class="primary">确认</button></div></dialog>
+<script>/*APP*/</script>
+</body></html>

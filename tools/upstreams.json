@@ -1,0 +1,8 @@
+{
+  "ai-library-builder": "27731deb50a3ca855874d5b70c32c5e2dc6888e0",
+  "device-model-generator": "5d4aedf7512e4530d4154184f1642c437b17f9fd",
+  "pcb-enclosure-generator": "67f62ca5f989733e3b6298918f831b4066e45620",
+  "color-silkscreen-generator": "0d36c0495b9100a796337fd08041162a825b66b5",
+  "knowledge-base": "22a5a3046ef6314448a2da34db6c0f26e476f1f4",
+  "datasheet-helper": "6be8cf0b8e28131e011ba11bf887dab4f027bed9"
+}
